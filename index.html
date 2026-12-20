@@ -405,7 +405,8 @@
   .arena {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.12fr) minmax(240px, 1fr);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
     gap: 14px;
     align-items: stretch;
   }
@@ -421,18 +422,24 @@
     box-shadow: var(--shadow);
   }
   .player-panel.p1 {
+    order: 2;
     border-top: 6px solid var(--p1);
     background: linear-gradient(180deg, #fff6f4 0%, #fffdf8 42%);
   }
   .player-panel.p2 {
+    order: 3;
     border-top: 6px solid var(--p2);
     background: linear-gradient(180deg, #f2f8fc 0%, #fffdf8 42%);
   }
 
   .player-head {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     padding-bottom: 10px;
     border-bottom: 1px dashed var(--border);
+    flex-wrap: wrap;
   }
   .player-name {
     font-size: 18px;
@@ -442,17 +449,16 @@
   .p1 .player-name { color: var(--p1); }
   .p2 .player-name { color: var(--p2); }
   .player-score {
-    font-size: 38px;
+    font-size: 32px;
     font-weight: 900;
-    line-height: 1.1;
-    margin-top: 4px;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
   }
   .player-sub {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
+    align-items: center;
     gap: 8px;
-    margin-top: 6px;
     font-size: 12px;
     font-weight: 700;
     color: var(--ink-muted);
@@ -484,9 +490,10 @@
   .pad-group {
     flex: 1;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 12px;
     justify-content: center;
+    align-items: stretch;
   }
 
   .side-question {
@@ -528,7 +535,7 @@
 
   .pad-btn {
     flex: 1;
-    min-height: 88px;
+    min-height: 92px;
     border-radius: 16px;
     padding: 12px 14px;
     display: flex;
@@ -609,17 +616,19 @@
   }
   .pad-btn.dimmed { opacity: 0.45; }
 
-  /* 中间题目与选项内容区 */
+  /* 顶部题目与选项展示区（通栏加宽） */
   .center-panel {
+    grid-column: 1 / -1;
+    order: 1;
     background: var(--paper);
     border: 2px solid var(--border);
     border-radius: 24px;
     box-shadow: var(--shadow);
-    padding: 20px 26px;
+    padding: 22px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     position: relative;
   }
   .question-meta {
