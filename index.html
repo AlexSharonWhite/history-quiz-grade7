@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>七年级历史上册双人答题擂台 · 2024新版部编版</title>
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --bg-pattern: #ede4d3;
+    --paper: #fffdf8;
+    --ink: #2b231d;
+    --ink-muted: #6c5e52;
+    --border: #d9cbb6;
+    --gold: #c89128;
+    --gold-soft: #fbf2de;
+    --p1: #c0392b;
+    --p1-dark: #96281b;
+    --p1-soft: #fceae7;
+    --p1-glow: rgba(192, 57, 43, 0.22);
+    --p2: #1f5f8b;
+    --p2-dark: #154363;
+    --p2-soft: #e6f1f8;
+    --p2-glow: rgba(31, 95, 139, 0.22);
+    --ok: #2e7d32;
+    --ok-soft: #e8f5e9;
+    --bad: #c62828;
+    --bad-soft: #ffebee;
+    --shadow: 0 10px 28px rgba(43, 35, 29, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(var(--bg-pattern) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255,253,248,0.6) 0%, rgba(237,228,211,0.45) 100%);
+    background-size: 22px 22px, 100% 100%;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .app {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 12px 16px 18px;
+  }
+
+  .hidden { display: none !important; }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+  button:active:not(:disabled) { transform: scale(0.96); }
+  button:disabled { cursor: default; }
+
+  /* ── 顶部标题与大厅 ── */
+  .lobby-header {
+    text-align: center;
+    padding: 14px 12px 10px;
+    position: relative;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-soft);
+    color: #8a5f10;
+    border: 1px solid #e7cf98;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .lobby-title {
+    margin: 0;
+    font-size: clamp(26px, 4.2vw, 40px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .lobby-sub {
+    margin: 8px auto 0;
+    max-width: 680px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .lobby-top-actions {
+    position: absolute;
+    right: 8px;
+    top: 12px;
+    display: flex;
+    gap: 8px;
+  }
+  .icon-btn {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(43,35,29,0.05);
+  }
+  .icon-btn:hover { background: #fff9ee; border-color: var(--gold); }
+
+  .lobby-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 18px 20px 22px;
+    margin-top: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #f1e9db;
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .mode-tab {
+    background: transparent;
+    color: var(--ink-muted);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 10px 8px;
+    border-radius: 10px;
+  }
+  .mode-tab.active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 3px 10px rgba(43,35,29,0.09);
+  }
+
+  .bank-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2px;
+    max-height: 440px;
+  }
+
+  /* 全册卡片 */
+  .all-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 26px;
+    border-radius: 18px;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, #fffdf8 0%, #f9efe0 100%);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .all-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(200, 145, 40, 0.16);
+  }
+  .all-card h3 { margin: 0 0 6px; font-size: 22px; }
+  .all-card p { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 1.5; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #efe4d0;
+    color: #5a4834;
+  }
+
+  /* 单元网格 */
+  .unit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .unit-card {
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: #fffcf5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .unit-card:hover { border-color: #c9ae82; transform: translateY(-1px); }
+  .unit-card.selected {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 3px rgba(200, 145, 40, 0.16);
+  }
+  .unit-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: #966812;
+    letter-spacing: 0.04em;
+  }
+  .unit-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .unit-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  /* 课时列表 */
+  .lesson-group { margin-bottom: 14px; }
+  .lesson-group-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #7a5c28;
+    margin: 0 0 8px 4px;
+    padding-left: 8px;
+    border-left: 3px solid var(--gold);
+  }
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 8px;
+  }
+  .lesson-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fffcf6;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .lesson-btn:hover { border-color: #c9ae82; }
+  .lesson-btn.selected {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 2px rgba(200, 145, 40, 0.18);
+  }
+  .lesson-num { font-size: 11px; font-weight: 800; color: #9c7224; }
+  .lesson-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .lesson-count { font-size: 11px; color: var(--ink-muted); }
+
+  /* 底部操作栏 */
+  .lobby-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+  }
+  .selected-summary {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .selected-summary strong { color: var(--ink); }
+  .keys-tip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .key-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .key-badge.p1 { background: var(--p1-soft); color: var(--p1-dark); }
+  .key-badge.p2 { background: var(--p2-soft); color: var(--p2-dark); }
+
+  .start-btn {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 14px 38px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(192, 57, 43, 0.28);
+  }
+  .start-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* ── 对战主界面 ── */
+  #game-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: calc(100vh - 30px);
+  }
+
+  .game-topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 14px;
+    box-shadow: 0 4px 14px rgba(43,35,29,0.06);
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .bank-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #7a5c28;
+    background: var(--gold-soft);
+    border: 1px solid #e7cf98;
+    padding: 4px 10px;
+    border-radius: 999px;
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .progress-pill {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    background: #efe6d5;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* 居中15秒计时器 */
+  .timer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .timer-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3ebdc;
+  }
+  .timer-circle svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+  .timer-num {
+    position: relative;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-circle.urgent { animation: pulse 0.55s ease-in-out infinite; }
+  .timer-circle.urgent .timer-num { color: var(--bad); }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
+
+  /* 三栏核心对战区：左红方 - 中间题目与选项 - 右蓝方 */
+  .arena {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.12fr) minmax(240px, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .player-panel {
+    border-radius: 22px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--paper);
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .player-panel.p1 {
+    border-top: 6px solid var(--p1);
+    background: linear-gradient(180deg, #fff6f4 0%, #fffdf8 42%);
+  }
+  .player-panel.p2 {
+    border-top: 6px solid var(--p2);
+    background: linear-gradient(180deg, #f2f8fc 0%, #fffdf8 42%);
+  }
+
+  .player-head {
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .player-name {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .p1 .player-name { color: var(--p1); }
+  .p2 .player-name { color: var(--p2); }
+  .player-score {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .player-sub {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .streak-badge {
+    background: var(--gold-soft);
+    color: #966812;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .player-status {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: #f3ece0;
+    color: var(--ink-muted);
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .player-status.locked { background: #fff3cd; color: #7a5400; }
+  .player-status.correct { background: var(--ok-soft); color: var(--ok); }
+  .player-status.wrong { background: var(--bad-soft); color: var(--bad); }
+
+  .pad-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .side-question {
+    font-size: clamp(13.5px, 1.15vw, 16px);
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+    background: #fffdf9;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: left;
+    word-break: break-word;
+  }
+  .p1 .side-question { border-left: 4px solid var(--p1); }
+  .p2 .side-question { border-left: 4px solid var(--p2); }
+
+  .pad-btn-inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .pad-opt-text {
+    flex: 1;
+    font-size: clamp(13px, 1.1vw, 15.5px);
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .pad-key-tag {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.72;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .pad-btn {
+    flex: 1;
+    min-height: 88px;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 4px;
+    font-weight: 900;
+    position: relative;
+    border: 3px solid transparent;
+    box-shadow: 0 6px 14px rgba(43,35,29,0.08);
+  }
+  .p1 .pad-btn {
+    background: var(--p1-soft);
+    color: var(--p1-dark);
+    border-color: #eabfb8;
+  }
+  .p1 .pad-btn:hover:not(:disabled) {
+    background: #fae0db;
+    border-color: var(--p1);
+  }
+  .p2 .pad-btn {
+    background: var(--p2-soft);
+    color: var(--p2-dark);
+    border-color: #b8d3e6;
+  }
+  .p2 .pad-btn:hover:not(:disabled) {
+    background: #d8eaf6;
+    border-color: var(--p2);
+  }
+  .pad-letter {
+    font-size: 26px;
+    line-height: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.68);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pad-hint {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.78;
+  }
+  .pad-btn.picked {
+    color: #fff !important;
+    transform: scale(0.98);
+  }
+  .pad-btn.picked .pad-letter,
+  .pad-btn.reveal-ok .pad-letter,
+  .pad-btn.reveal-bad .pad-letter {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+  .p1 .pad-btn.picked {
+    background: var(--p1) !important;
+    border-color: var(--p1-dark) !important;
+    box-shadow: 0 0 0 5px var(--p1-glow);
+  }
+  .p2 .pad-btn.picked {
+    background: var(--p2) !important;
+    border-color: var(--p2-dark) !important;
+    box-shadow: 0 0 0 5px var(--p2-glow);
+  }
+  .pad-btn.reveal-ok {
+    background: var(--ok) !important;
+    border-color: #1b5e20 !important;
+    color: #fff !important;
+  }
+  .pad-btn.reveal-bad {
+    background: #b71c1c !important;
+    border-color: #7f0000 !important;
+    color: #fff !important;
+    opacity: 0.85;
+  }
+  .pad-btn.dimmed { opacity: 0.45; }
+
+  /* 中间题目与选项内容区 */
+  .center-panel {
+    background: var(--paper);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 20px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+  }
+  .question-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lesson-chip {
+    font-size: 13px;
+    font-weight: 800;
+    color: #8a5f10;
+    background: var(--gold-soft);
+    border: 1px solid #e7cf98;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .round-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e2d6c3;
+  }
+  .dot.done { background: var(--gold); }
+  .dot.current { background: var(--ink); transform: scale(1.25); }
+
+  .question-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 10px;
+  }
+  .question-text {
+    margin: 0;
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .options-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .opt-card {
+    border: 2px solid var(--border);
+    background: #fffcf5;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .opt-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #efe5d3;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-text {
+    font-size: clamp(16px, 1.8vw, 21px);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .opt-card.reveal-correct {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.16);
+  }
+  .opt-card.reveal-correct .opt-badge {
+    background: var(--ok);
+    color: #fff;
+  }
+  .opt-card.reveal-wrong {
+    opacity: 0.55;
+  }
+  .choice-markers {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    display: flex;
+    gap: 4px;
+  }
+  .mini-tag {
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .mini-tag.p1 { background: var(--p1); }
+  .mini-tag.p2 { background: var(--p2); }
+
+  .explain-bar {
+    min-height: 54px;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f5eee2;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .explain-bar.revealed {
+    background: #eef6ee;
+    border: 1px solid #b7dbb9;
+    color: #1f4d22;
+  }
+  .next-btn {
+    background: var(--ink);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .next-btn:hover { opacity: 0.9; }
+
+  /* ── 结算界面 ── */
+  .result-wrap {
+    max-width: 960px;
+    width: 100%;
+    margin: 8px auto 0;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .winner-banner {
+    text-align: center;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff8e7 0%, #f7ebd0 100%);
+    border: 2px solid #e7cf98;
+  }
+  .winner-banner.p1-win {
+    background: linear-gradient(135deg, #fff1ee 0%, #fce0db 100%);
+    border-color: #e4a399;
+  }
+  .winner-banner.p2-win {
+    background: linear-gradient(135deg, #eef6fc 0%, #d8e9f6 100%);
+    border-color: #9ec1dc;
+  }
+  .winner-crown { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+  .winner-title { margin: 0; font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; }
+  .winner-sub { margin: 6px 0 0; font-size: 14px; color: var(--ink-muted); }
+
+  .score-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .stat-card {
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 2px solid var(--border);
+    text-align: center;
+  }
+  .stat-card.p1 { border-top: 5px solid var(--p1); background: #fff9f7; }
+  .stat-card.p2 { border-top: 5px solid var(--p2); background: #f5fafe; }
+  .stat-card h3 { margin: 0; font-size: 18px; }
+  .stat-card.p1 h3 { color: var(--p1); }
+  .stat-card.p2 h3 { color: var(--p2); }
+  .big-score { font-size: 42px; font-weight: 900; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .stat-item strong { display: block; font-size: 16px; color: var(--ink); margin-top: 2px; }
+
+  .result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--p1);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .btn-secondary {
+    background: #efe6d5;
+    color: var(--ink);
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .review-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    background: #fffcf6;
+  }
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .review-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .review-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8f2e7;
+    border: 1px solid #e4d7c1;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .review-item .rq { font-weight: 800; color: var(--ink); }
+  .review-item .rm { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+  .tag-ok { color: var(--ok); font-weight: 800; }
+  .tag-bad { color: var(--bad); font-weight: 800; }
+
+  /* ── 响应式适配：小屏手机 ── */
+  @media (max-width: 860px) {
+    .app { padding: 8px 10px 14px; }
+    .lobby-top-actions { position: static; justify-content: center; margin-top: 8px; }
+    .arena {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 10px;
+    }
+    .center-panel {
+      grid-column: 1 / -1;
+      order: 1;
+      padding: 16px 14px;
+    }
+    .player-panel.p1 { order: 2; padding: 12px 10px; }
+    .player-panel.p2 { order: 3; padding: 12px 10px; }
+    .pad-group { flex-direction: column; gap: 8px; }
+    .pad-btn { min-height: 62px; padding: 8px 10px; }
+    .pad-letter { font-size: 20px; width: 28px; height: 28px; }
+    .side-question { font-size: 12.5px; padding: 7px 9px; }
+    .player-score { font-size: 28px; }
+    .options-display { grid-template-columns: 1fr; gap: 10px; }
+    .score-compare { grid-template-columns: 1fr; }
+    .bank-label { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ 大厅 / 题库选择 ═══ -->
+  <section id="lobby-screen">
+    <header class="lobby-header">
+      <div class="lobby-top-actions">
+        <button id="sound-toggle-lobby" class="icon-btn" type="button" title="切换音效">🔊 音效开</button>
+      </div>
+      <div class="brand-badge">2024年秋新版 · 部编版七年级历史上册</div>
+      <h1 class="lobby-title">历史双人答题擂台</h1>
+      <p class="lobby-sub">中间呈现题目与 A/B 双选项，左右两侧红蓝同屏作答。每局 10 题，每题限时 15 秒，先答对 15 分，后答对 10 分，答错 0 分！</p>
+    </header>
+
+    <main class="lobby-card">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="all" type="button">全册综合</button>
+        <button class="mode-tab" data-mode="unit" type="button">分单元挑战</button>
+        <button class="mode-tab" data-mode="lesson" type="button">分课时专练</button>
+      </div>
+
+      <div id="bank-area" class="bank-area"></div>
+
+      <div class="lobby-footer">
+        <div>
+          <div id="selected-summary" class="selected-summary">当前已选：<strong>全册综合（第1—20课 · 题库300题）</strong>，每次开局随机抽取 10 题</div>
+          <div class="keys-tip">
+            <span class="key-badge p1">红方快捷键：A 选A / S 选B</span>
+            <span class="key-badge p2">蓝方快捷键：K/← 选A / L/→ 选B</span>
+          </div>
+        </div>
+        <button id="start-btn" class="start-btn" type="button">开始对战</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ═══ 对战主界面 ═══ -->
+  <section id="game-screen" class="hidden">
+    <div class="game-topbar">
+      <div class="top-left">
+        <button id="back-lobby-btn" class="icon-btn" type="button">← 换题库</button>
+        <span id="current-bank-label" class="bank-label">全册综合</span>
+      </div>
+
+      <div class="timer-wrap">
+        <div id="timer-circle" class="timer-circle">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle cx="32" cy="32" r="27" fill="none" stroke="#e3d5bf" stroke-width="5"></circle>
+            <circle id="timer-ring" cx="32" cy="32" r="27" fill="none" stroke="#c89128" stroke-width="5" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="0"></circle>
+          </svg>
+          <span id="timer-num" class="timer-num">15</span>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <span id="progress-pill" class="progress-pill">第 1 / 10 题</span>
+        <button id="sound-toggle-game" class="icon-btn" type="button" title="切换音效">🔊</button>
+      </div>
+    </div>
+
+    <div class="arena">
+      <!-- 左侧：红方答题区 -->
+      <aside class="player-panel p1">
+        <div class="player-head">
+          <div class="player-name">红方 · 玩家一</div>
+          <div id="p1-score" class="player-score">0</div>
+          <div class="player-sub">
+            <span id="p1-correct-cnt">答对 0</span>
+            <span id="p1-streak" class="streak-badge hidden">连胜 0</span>
+          </div>
+        </div>
+        <div id="p1-status" class="player-status">等待作答</div>
+        <div id="p1-q-text" class="side-question">题目加载中...</div>
+        <div class="pad-group">
+          <button id="p1-btn-a" class="pad-btn" data-player="p1" data-choice="0" type="button">
+            <div class="pad-btn-inner">
+              <span class="pad-letter">A</span>
+              <span id="p1-opt-0" class="pad-opt-text">选项A</span>
+            </div>
+            <span class="pad-hint pad-key-tag">按键 A</span>
+          </button>
+          <button id="p1-btn-b" class="pad-btn" data-player="p1" data-choice="1" type="button">
+            <div class="pad-btn-inner">
+              <span class="pad-letter">B</span>
+              <span id="p1-opt-1" class="pad-opt-text">选项B</span>
+            </div>
+            <span class="pad-hint pad-key-tag">按键 S</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 中间：题目和选项内容 -->
+      <main class="center-panel">
+        <div class="question-meta">
+          <span id="q-lesson-chip" class="lesson-chip">第1课 · 远古时期的人类活动</span>
+          <div id="round-dots" class="round-dots"></div>
+        </div>
+
+        <div class="question-box">
+          <h2 id="q-text" class="question-text">题目加载中...</h2>
+        </div>
+
+        <div class="options-display">
+          <div id="opt-card-0" class="opt-card">
+            <div class="choice-markers" id="markers-0"></div>
+            <div class="opt-badge">A</div>
+            <div id="opt-text-0" class="opt-text">选项A</div>
+          </div>
+          <div id="opt-card-1" class="opt-card">
+            <div class="choice-markers" id="markers-1"></div>
+            <div class="opt-badge">B</div>
+            <div id="opt-text-1" class="opt-text">选项B</div>
+          </div>
+        </div>
+
+        <div id="explain-bar" class="explain-bar">
+          <span id="explain-text">双方作答完毕或倒计时结束即刻揭晓答案与解析</span>
+          <button id="next-btn" class="next-btn hidden" type="button">下一题 →</button>
+        </div>
+      </main>
+
+      <!-- 右侧：蓝方答题区 -->
+      <aside class="player-panel p2">
+        <div class="player-head">
+          <div class="player-name">蓝方 · 玩家二</div>
+          <div id="p2-score" class="player-score">0</div>
+          <div class="player-sub">
+            <span id="p2-correct-cnt">答对 0</span>
+            <span id="p2-streak" class="streak-badge hidden">连胜 0</span>
+          </div>
+        </div>
+        <div id="p2-status" class="player-status">等待作答</div>
+        <div id="p2-q-text" class="side-question">题目加载中...</div>
+        <div class="pad-group">
+          <button id="p2-btn-a" class="pad-btn" data-player="p2" data-choice="0" type="button">
+            <div class="pad-btn-inner">
+              <span class="pad-letter">A</span>
+              <span id="p2-opt-0" class="pad-opt-text">选项A</span>
+            </div>
+            <span class="pad-hint pad-key-tag">按键 K / ←</span>
+          </button>
+          <button id="p2-btn-b" class="pad-btn" data-player="p2" data-choice="1" type="button">
+            <div class="pad-btn-inner">
+              <span class="pad-letter">B</span>
+              <span id="p2-opt-1" class="pad-opt-text">选项B</span>
+            </div>
+            <span class="pad-hint pad-key-tag">按键 L / →</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 结算界面 ═══ -->
+  <section id="result-screen" class="hidden">
+    <div class="result-wrap">
+      <div id="winner-banner" class="winner-banner">
+        <div id="winner-crown" class="winner-crown">🏆</div>
+        <h2 id="winner-title" class="winner-title">红方获胜！</h2>
+        <p id="winner-sub" class="winner-sub">本局题库：全册综合</p>
+      </div>
+
+      <div class="score-compare">
+        <div class="stat-card p1">
+          <h3>红方 · 玩家一</h3>
+          <div id="res-p1-score" class="big-score">0</div>
+          <div class="stat-grid">
+            <div class="stat-item">答对题数<strong id="res-p1-correct">0/10</strong></div>
+            <div class="stat-item">最高连胜<strong id="res-p1-streak">0</strong></div>
+            <div class="stat-item">平均用时<strong id="res-p1-time">--</strong></div>
+          </div>
+        </div>
+        <div class="stat-card p2">
+          <h3>蓝方 · 玩家二</h3>
+          <div id="res-p2-score" class="big-score">0</div>
+          <div class="stat-grid">
+            <div class="stat-item">答对题数<strong id="res-p2-correct">0/10</strong></div>
+            <div class="stat-item">最高连胜<strong id="res-p2-streak">0</strong></div>
+            <div class="stat-item">平均用时<strong id="res-p2-time">--</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="rematch-btn" class="btn-primary" type="button">再来一局</button>
+        <button id="result-lobby-btn" class="btn-secondary" type="button">切换题库</button>
+      </div>
+
+      <div class="review-box">
+        <div id="review-toggle" class="review-header">
+          <span>📖 本局 10 题答案与课本原文解析复盘</span>
+          <span id="review-arrow">收起 ▲</span>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// 2024新版部编版（统编版）七年级历史上册 完整目录
+// ══════════════════════════════════════════════════
+const UNITS = [
+  { id: 'u1', code: '第一单元', name: '史前时期：原始社会与中华文明的起源', lessons: ['l1','l2','l3'] },
+  { id: 'u2', code: '第二单元', name: '夏商周时期：奴隶制王朝的更替和向封建社会的过渡', lessons: ['l4','l5','l6','l7','l8'] },
+  { id: 'u3', code: '第三单元', name: '秦汉时期：统一多民族封建国家的建立和巩固', lessons: ['l9','l10','l11','l12','l13','l14','l15'] },
+  { id: 'u4', code: '第四单元', name: '三国两晋南北朝时期：政权分立与民族交融', lessons: ['l16','l17','l18','l19','l20'] }
+];
+
+const LESSONS = {
+  l1:  { unit: 'u1', num: '第1课',  title: '远古时期的人类活动' },
+  l2:  { unit: 'u1', num: '第2课',  title: '原始农业与史前社会' },
+  l3:  { unit: 'u1', num: '第3课',  title: '中华文明的起源' },
+  l4:  { unit: 'u2', num: '第4课',  title: '夏商西周王朝的更替' },
+  l5:  { unit: 'u2', num: '第5课',  title: '动荡变化中的春秋时期' },
+  l6:  { unit: 'u2', num: '第6课',  title: '战国时期的社会变革' },
+  l7:  { unit: 'u2', num: '第7课',  title: '百家争鸣' },
+  l8:  { unit: 'u2', num: '第8课',  title: '夏商周时期的科技与文化' },
+  l9:  { unit: 'u3', num: '第9课',  title: '秦统一中国' },
+  l10: { unit: 'u3', num: '第10课', title: '秦末农民大起义' },
+  l11: { unit: 'u3', num: '第11课', title: '西汉建立和“文景之治”' },
+  l12: { unit: 'u3', num: '第12课', title: '大一统王朝的巩固' },
+  l13: { unit: 'u3', num: '第13课', title: '东汉的兴衰' },
+  l14: { unit: 'u3', num: '第14课', title: '丝绸之路的开通与经营西域' },
+  l15: { unit: 'u3', num: '第15课', title: '秦汉时期的科技与文化' },
+  l16: { unit: 'u4', num: '第16课', title: '三国鼎立' },
+  l17: { unit: 'u4', num: '第17课', title: '西晋的短暂统一和北方各族的内迁' },
+  l18: { unit: 'u4', num: '第18课', title: '东晋南朝政治和江南地区开发' },
+  l19: { unit: 'u4', num: '第19课', title: '北朝政治和北方民族大交融' },
+  l20: { unit: 'u4', num: '第20课', title: '三国两晋南北朝时期的科技与文化' }
+};
+
+// 每条记录格式：[lessonId, 题干, 正确项, 干扰项, 简明解析]
+// （出题时会自动随机打乱 A/B 顺序，确保答案位置完全公平）
+const RAW_QUESTIONS = [
+  // ── 第1课 远古时期的人类活动（15题 · 严格依据2024秋版教材P4-8） ──
+  ['l1', '元谋人、蓝田人、郧县人分别发现于教材记载的哪三个地方？', '云南元谋、陕西蓝田、湖北郧阳', '陕西蓝田、云南元谋、湖北郧阳', '教材P4：元谋人（云南元谋，约170万年）、蓝田人（陕西蓝田，约160万年）、郧县人（湖北郧阳，旧称郧县，约100万年）。'],
+  ['l1', '考古学家在陕西蓝田和湖北郧阳分别发掘出的古人类化石数量是？', '蓝田1个完整头骨化石，郧县3个头骨化石', '蓝田3个头骨化石，郧县1个完整头骨化石', '教材P4：蓝田人发掘出1个完整头骨化石，郧县人目前发掘出3个头骨化石；元谋人发掘出两颗门齿化石。'],
+  ['l1', '关于山顶洞人的“用火状况”，2024版教材的准确表述是？', '可能已经知道人工取火', '最早学会使用天然火', '教材P7：北京人已经会使用火；山顶洞人“可能已经知道人工取火”，注意“可能”二字。'],
+  ['l1', '北京人的平均脑容量与山顶洞人的脑容量分别是？', '北京人平均1088毫升，山顶洞人1300—1500毫升', '北京人平均1400毫升，山顶洞人1088毫升', '教材P6-7：北京人平均1088毫升，现代人平均1400毫升，山顶洞人1300—1500毫升。'],
+  ['l1', '1929年我国学者裴文中在周口店龙骨山发现了什么？', '第一个北京人头盖骨化石及用火遗迹', '北京人遗址最先发现的3颗牙齿化石', '教材P5-6：周口店遗址1921年最先发现，1929年裴文中发现第一个北京人头盖骨化石，同年发现用火遗迹。'],
+  ['l1', '北京人共出土了多少个个体的直立人化石和多少件打制石器？', '40多个个体，约10万件打制石器', '4个个体，约1万件打制石器', '教材P6：此后相继发掘出5个头盖骨化石，共出土40多个个体的直立人化石和约10万件打制石器。'],
+  ['l1', '按教材“相关史事”的演化顺序，古猿到现代人的正确序列是？', '古猿→能人→直立人→早期智人→晚期智人', '古猿→直立人→能人→晚期智人→早期智人', '教材P5：距今约300万年前后出现能人，进而直立人；距今约20万年早期智人；距今约5万年晚期智人（现代人）。'],
+  ['l1', '在中国主要古人类遗址分布图中，下列哪个地点属于“早期智人”？', '丁村人、长阳人、马坝人', '蓝田人、郧县人、和县人', '教材P5地图图例：蓝田、郧县、和县、南京、元谋、北京为直立人；丁村、长阳、马坝为早期智人；山顶洞、左镇为晚期智人。'],
+  ['l1', '下列哪一项是北京人的体质特征，而非山顶洞人？', '前额低平，眉骨粗大，吻部前伸', '模样和现代人相同，属于晚期智人', '教材P6-7：北京人属于直立人，前额低平、眉骨粗大、颧骨突出、鼻骨扁平、吻部前伸。'],
+  ['l1', '北京人制作的三种典型打制石器中，“器型不固定，较粗大，用来砍伐树木或打击野兽”的是？', '砍砸器', '尖状器', '教材P8：砍砸器较粗大，用于砍伐或打击；尖状器有尖刃，多用于锥或割；刮削器一侧有凸出不规则刃。'],
+  ['l1', '北京人遗址中证明他们“已经会使用火”的考古实物是？', '灰烬、烧石和烧骨', '骨针和穿孔装饰品', '教材P6：遗址中发现有灰烬、烧石和烧骨等；骨针和装饰品是山顶洞人遗址的发现。'],
+  ['l1', '下列关于“山顶洞人”社会生活特征的描述，符合教材原文的是？', '过着集体生活，共同分配食物，没有贫富贵贱差别', '已经出现明显的阶级分化与私有财产', '教材P7：山顶洞人居住在一起，使用共有的工具，共同劳动，共同分配食物，没有贫富贵贱差别。'],
+  ['l1', '北京人平均身高大约是多少厘米？', '157厘米', '175厘米', '教材P6：他们身高平均为157厘米，上肢与现代人相似，下肢较上肢略长，能够直立行走。'],
+  ['l1', '既发现直立人化石又发现晚期智人化石的地点是？', '北京周口店龙骨山', '云南元谋县', '教材P5地图及正文：周口店龙骨山下部发现直立人（北京人），顶部洞穴发现晚期智人（山顶洞人）。'],
+  ['l1', '“化石”是研究古人类历史的重要证据，它是指古代生物的遗骸或遗迹埋藏在地层中逐渐？', '被周围沉积物中的矿物质所渗入，逐渐石化', '被高温烧烤成黑色陶片并保存下来', '教材P4注释①：被矿物质渗入逐渐石化称为“化石”。'],
+
+  // ── 第2课 原始农业与史前社会（15题 · 严格依据2024秋版教材P9-14） ──
+  ['l2', '我国先民开始对野生植物进行管理与南北方出现人工栽培农作物的时间分别是？', '距今约2万年管理野生植物，距今约1万年出现人工栽培农作物', '距今约1万年管理野生植物，距今约7000年出现人工栽培农作物', '教材P9：距今约2万年对野生植物进行管理；距今约1万年南北方出现人工栽培农作物。'],
+  ['l2', '目前已知世界上最早的陶器出土于哪一遗址，年代可早至何时？', '江西万年仙人洞遗址，可早至约2万年前', '浙江余姚河姆渡遗址，距今约7000年', '教材P10“相关史事”：江西万年仙人洞遗址出土的陶片可早至约2万年前，是目前已知世界上最早的陶器。'],
+  ['l2', '下列哪一组遗址均发现了“早期栽培水稻”的遗存？', '仙人洞、玉蟾岩、上山、桥头遗址', '东胡林、兴隆洼、半坡遗址', '教材P9注释③：仙人洞、玉蟾岩、上山、桥头发现早期栽培水稻；东胡林、兴隆洼发现人工栽培粟和黍。'],
+  ['l2', '今河南中部淮河上游“舞阳贾湖遗址”出土的骨笛有何重要地位？', '是目前世界上发现年代最早的能吹奏七声音阶的笛子', '是目前已知我国最早的象牙雕刻器', '教材P11：贾湖遗址（距今约9000—7500年）出土能吹奏七声音阶的骨笛；河姆渡出土最早的象牙雕刻器。'],
+  ['l2', '河姆渡人使用的农业生产工具和建筑房屋的形式分别是？', '骨耜、干栏式建筑', '石锛、半地穴式房屋', '教材P11：河姆渡人广泛使用骨耜（带藤条残木柄），居住干栏式建筑，还发现了木结构水井。'],
+  ['l2', '下列哪一组文物属于“半坡遗址”而非河姆渡遗址？', '陶埙、陶纺轮、人面鱼纹陶盆', '骨哨、双鸟纹象牙雕刻器、木结构水井', '教材P11-12：河姆渡有骨哨、象牙雕刻器、天然漆；半坡有陶埙、陶纺轮、骨针骨锥、人面鱼纹陶盆。'],
+  ['l2', '仰韶文化因首次在哪个遗址发现而被命名？主要分布在哪个流域？', '河南渑池仰韶村遗址，黄河中游地区', '山东章丘焦家遗址，黄河下游地区', '教材P12：仰韶文化（距今约7000—5000年）首次发现于河南渑池仰韶村；焦家遗址属大汶口文化。'],
+  ['l2', '表明仰韶先民已经能够“养蚕缫丝，制作丝织品”的遗址出土实物是？', '河南巩义双槐树遗址的牙雕蚕等遗物', '河姆渡遗址的天然漆与骨哨', '教材P12“相关史事”：山西、河南仰韶文化遗址发现蚕茧、丝织品残片、牙雕蚕等。'],
+  ['l2', '河南灵宝西坡遗址发现的面积超过200平方米的“大房子”，考古推测其用途是？', '氏族首领居住或处理部落事务的场所', '良渚古城外围的大型水利工程水坝', '教材P13：西坡大房子位于成组房屋中心位置，可能是氏族首领居住或处理部落事务的场所。'],
+  ['l2', '大汶口文化晚期同一墓地有的随葬百余件成套器物和玉器，有的却一无所有，这表明？', '同一群体内部已经出现了贫富分化', '已经建立起统一的中央集权国家', '教材P13：大汶口文化（约5900—4400年）晚期出现明显贫富分化；仰韶文化早期氏族成员地位平等。'],
+  ['l2', '制作“蛋壳黑陶杯”（器壁最薄处不足1毫米）的是哪一文化，它是谁的后继者？', '龙山文化，是大汶口文化的后继者', '仰韶文化，是半坡文化的后继者', '教材P13“相关史事”：龙山文化（约4400—3800年）是大汶口文化的后继者，采用高速快轮加工技术制成蛋壳陶。'],
+  ['l2', '课后活动明确指出，以下哪一项“不属于”原始农业起源和发展的现象？', '人工取火', '定居生活、制作陶器、磨制石器', '教材P14课后活动第1题：农作物出现、家畜饲养、定居生活、磨制石器、制作陶器属于原始农业现象，人工取火不属于。'],
+  ['l2', '关于“史前”和“新石器时代”的教材定义，准确的是？', '有文字记载前叫史前；主要使用磨制石器叫新石器时代', '有文字记载前叫新石器时代；主要使用打制石器叫史前', '教材P9注释①②：人类有文字记载的历史之前称“史前”，主要使用磨制石器的时代称“新石器时代”。'],
+  ['l2', '河姆渡人和半坡人在家畜饲养上的共同特点是？', '都以猪、狗等家畜为主', '河姆渡只养牛，半坡只养马', '教材P11-12：河姆渡“家畜饲养以猪、狗为主”，半坡“饲养猪、狗等家畜”。'],
+  ['l2', '仰韶文化彩陶（如人面鱼纹、六角星纹、鸟纹等）是用什么在泥坯表面绘出的？', '矿物颜料', '天然漆', '教材P14“知识拓展”：仰韶彩陶用矿物颜料在泥坯表面绘出图案烧制而成；天然漆见于河姆渡人。'],
+
+  // ── 第3课 中华文明的起源（15题 · 严格依据2024秋版教材P15-19） ──
+  ['l3', '2024版教材明确指出，人类进入文明社会的重要标志是？', '私有制、阶级和国家的产生', '农业出现、定居生活和磨制石器', '教材P15：私有制、阶级和国家的产生是人类进入文明社会的重要标志。'],
+  ['l3', '辽宁朝阳“牛河梁遗址”属于哪一流域的什么文化？出土了什么代表性玉器？', '西辽河流域的红山文化，出土玉猪龙', '长江下游的良渚文化，出土玉琮', '教材P15“相关史事”：牛河梁遗址（约5800—5000年）属西辽河流域红山文化，有祭坛、女神庙、积石冢及玉猪龙。'],
+  ['l3', '良渚古城遗址（浙江余杭，约5300—4300年）内城与外城面积分别约为？', '内城约300万平方米，外城约630万平方米', '内城约280万平方米，外城约300万平方米', '教材P16：良渚古城内城约300万平方米，外城约630万平方米；陶寺古城总面积达280万平方米。'],
+  ['l3', '良渚古城贵族墓葬中，祭祀礼器与象征军事指挥权的玉器分别是？', '玉琮、玉璧用于祭祀；玉钺象征军事指挥权', '玉钺用于祭祀；玉琮、玉璧象征军事指挥权', '教材P16：随葬品中包括祭祀用的玉琮、玉璧和象征军事指挥权的玉钺。'],
+  ['l3', '被称为良渚文化“神徽”的统一纹饰主体是什么？', '神人兽面纹', '彩绘龙纹', '教材P17“相关史事”：神人兽面纹（飞翔神兽+羽冠神人）被称为良渚文化“神徽”；彩绘龙纹陶盘出土于陶寺古城。'],
+  ['l3', '陶寺古城遗址（山西襄汾，约4300—4000年）有学者推断很可能是谁的都城？', '传说中尧的都城', '传说中黄帝的都城', '教材P17注释①：有学者从位置和存在时间推论，陶寺古城很有可能是古史传说中尧的都城。'],
+  ['l3', '下列哪一组出土文物属于“陶寺古城遗址”而非良渚古城？', '彩绘龙纹陶盘、朱书符号陶壶、铜齿轮形器', '约20万千克炭化稻谷、神人兽面纹玉琮', '教材P17：陶寺古城出土陶鼓、石磬、玉钺、陶盘、小件青铜器、朱书符号陶壶、观象台遗迹，并发现用人殉葬现象。'],
+  ['l3', '良渚古城与陶寺古城遗址的发现，共同证实了中华文明起源和初步发展的哪一特征？', '多元一体', '单一中心向外辐射', '教材P18：黄河、长江、西辽河流域早期文明各具特色又交流融合，呈现多元一体特征。'],
+  ['l3', '传说中“阪泉之战”与“涿鹿之战”的交战双方分别是？', '阪泉：黄帝与炎帝；涿鹿：炎黄部落联盟与蚩尤', '阪泉：炎黄部落联盟与蚩尤；涿鹿：黄帝与炎帝', '教材P18：炎帝在阪泉战败归顺黄帝结成联盟；随后炎黄部落联盟在涿鹿大败东方蚩尤部落。'],
+  ['l3', '尧、舜、禹时期推举部落联盟首领实行的制度是？', '禅让制（传位给贤德之人）', '世袭制（父死子继）', '教材P18：禅让制是将首领位子传给贤德之人的制度。'],
+  ['l3', '“三过其门而不入”的大禹治水，汲取了父亲鲧怎样的教训？', '鲧采用封堵方法失败，禹改用疏导方法', '鲧采用疏导方法失败，禹改用筑堤封堵', '教材P19“学史崇德”：禹父鲧用封堵法多年未果被处死，禹改用疏导法开凿河渠引洪水入海。'],
+  ['l3', '教材P18引用梁启超《太古及三代载记》“诸族错居，接触交通……渐化合以成一族”，旨在说明？', '华夏族由错居杂处的各族在交往交融中形成', '华夏族由某一单一民族独立演变而成', '教材P18“材料研读”：华夏民族非一族所成，而是在各族长期接触交融中形成。'],
+  ['l3', '距今4000多年，中华文明早期格局呈现出的新变化是？', '中原地区广泛吸收各地文明要素并迅速崛起', '长江下游良渚古城统一了全国所有区域', '教材P18：距今4000多年，中原地区迅速崛起，以中原地区为引领的文明新格局开始形成。'],
+  ['l3', '将“中华文明五千年”从传说论证为可信历史的国家级综合研究项目是？', '中华文明探源工程', '夏商周断代工程', '教材P19“知识拓展”：中华文明探源工程提出了判断进入文明社会标准的中国方案。'],
+  ['l3', '良渚古城北部和西北部的复杂水利系统，在当时的世界水利史上具有什么地位？', '同时期世界上规模最大的水利工程', '我国古代最早利用水力鼓风冶铁的工程', '教材P16：由人工水坝和自然山体组成，是同时期世界上规模最大的水利工程。'],
+
+  // ── 第4课 夏商西周王朝的更替（15题 · 严格依据2024秋版教材P22-27） ──
+  ['l4', '禹最初想按禅让制传位给谁，而禹死后却由谁直接继承王位？', '最初想传位伯益，最终由儿子启继承', '最初想传位汤，最终由儿子桀继承', '教材P22：启拒不接受传位伯益的做法，直接继承禹的王位，从此世袭制取代了禅让制。'],
+  ['l4', '河南偃师“二里头遗址”出土的“我国目前已发现最早的青铜酒器之一”是什么？', '青铜爵', '司母戊鼎', '教材P23：二里头遗址（夏王朝后期都城）出土青铜爵及长60多厘米、由2000余片绿松石片镶嵌的龙形器。'],
+  ['l4', '商朝历史上，将都城迁往“殷”从而使商朝保持相对稳定的商王是？', '盘庚', '武丁', '教材P23：商朝曾多次迁都，商王盘庚迁徙到殷，此后保持了相对稳定。'],
+  ['l4', '“商朝周边被征服的方国”，在文献中被称为？', '“多方”“邦方”', '“西南夷”“诸侯”', '教材P23“相关史事”：商王征服众多方国，文献记为“多方”“邦方”，它们需承担朝贡、纳税及随征伐义务。'],
+  ['l4', '教材P25展示的青铜器“利簋”，其腹内铭文记载了什么重大历史事件？', '周武王在牧野伐纣的时间', '周平王东迁洛邑的时间', '教材P25：利簋腹内铭文记载了周武王在牧野伐纣（公元前1046年）的时间，有重要史料价值。'],
+  ['l4', '先后辅佐周文王、周武王灭商，战后被册封在今山东北部成为齐国开创者的是？', '吕尚（姜尚/姜子牙）', '周公旦', '教材P25“人物扫描”：吕尚（又称姜尚、姜太公）因功封于今山东北部，成为齐国开创者。'],
+  ['l4', '西周建立后，周武王的弟弟谁营建了洛邑，并辅佐周成王“制礼作乐”？', '周公旦', '吕尚', '教材P25-26：周公旦营建洛邑加强对东部控制，又辅佐周成王“制礼作乐”。'],
+  ['l4', '根据西周礼乐制度，天子、诸侯、大夫、士使用青铜鼎的数量依次是？', '天子九鼎、诸侯七鼎、大夫五鼎、士三鼎', '天子七鼎、诸侯五鼎、大夫三鼎、士一鼎', '教材P26“相关史事”：天子九鼎（乐舞64人）、诸侯七鼎（36人）、大夫五鼎（16人）、士三鼎。'],
+  ['l4', '公元前841年，西周发生“国人暴动”，这里的“国人”通常指什么人？', '居住在国都的平民', '居住在边境的游牧民族', '教材P26注释①：国人是西周和春秋时期对居住在国都之人的通称，一般指平民。'],
+  ['l4', '1976年在河南安阳殷墟发掘的“妇好墓”，墓主妇好是商王武丁的王后，还拥有什么身份？', '女将军和大祭司', '诸侯国国君和宰相', '教材P27课后活动2：妇好具有多重身份，既是商王武丁的王后，又是女将军，还是大祭司。'],
+  ['l4', '西周实行分封制的依据和受封诸侯的贵族等级顺序分别是？', '血缘关系远近和功劳大小；天子→诸侯→卿大夫→士', '军功大小和财富多少；天子→卿大夫→诸侯→士', '教材P25：周王室按血缘远近和功劳大小分封宗亲和功臣，确立天子、诸侯、卿大夫、士的等级。'],
+  ['l4', '安阳殷墟遗址发现的王陵数量与祭祀坑数量大约是？', '13座王陵、超过3000个祭祀坑', '3座王陵、约300个祭祀坑', '教材P27“知识拓展”：安阳殷墟有13座王陵、超过3000个祭祀坑，以及铸铜、制玉等作坊。'],
+  ['l4', '约公元前1600年商王汤建立商朝时定都在哪里？西周建立时定都在哪里？', '商定都亳，西周定都镐京', '商定都殷，西周定都洛邑', '教材P23-25：商初都亳（今郑州），后迁殷；西周定都镐京（今西安），周公旦营建洛邑。'],
+  ['l4', '西周的“周原”兴起地位于今天哪个省的哪一地区？', '陕西宝鸡一带', '河南登封一带', '教材P25注释①：周原在今陕西宝鸡一带；夏早期都城阳城遗址在今河南登封王城岗。'],
+  ['l4', '《周易·革》称“汤武革命，顺乎天而应乎人”，这反映了对商汤灭夏、武王伐纣持什么态度？', '肯定和赞扬其正义性', '批判其破坏了分封礼乐', '教材P25“材料研读”：认为二王推翻残暴旧王朝是顺应天意与民心的正义之举。'],
+
+  // ── 第5课 动荡变化中的春秋时期（15题 · 严格依据2024秋版教材P28-32） ──
+  ['l5', '“春秋时期”因哪一部史书而得名？起止年份大约是？', '孔子编订的《春秋》；公元前770—前476年', '刘向编订的《战国策》；公元前475—前221年', '教材P28注释①：春秋因孔子编订编年体史书《春秋》而得名；战国因刘向编订《战国策》得名。'],
+  ['l5', '春秋时期一些诸侯国为加强对地方控制，对新占有的土地开始采取什么新做法？', '设置县、郡，委派官员直接管理（不再世袭）', '继续全部再分封给卿大夫世袭', '教材P28：不再把新占有土地分封给卿大夫，而是设县、郡派官直管，职位不再世袭，分封制逐步瓦解。'],
+  ['l5', '春秋时期郑国国君使用了“九鼎八簋”，这反映出当时什么政治现象？', '僭越礼制，分封制逐步瓦解', '严格遵守周礼，王室权威增强', '教材P29图片：按周礼诸侯最多只能七鼎六簋，郑国用九鼎八簋是典型的僭越礼制行为。'],
+  ['l5', '教材P31《国语·齐语》记载的“美金以铸剑戟……恶金以铸锄”，其中“美金”和“恶金”分别指？', '美金指青铜，恶金指铁金属', '美金指黄金，恶金指青铜', '教材P31“相关史事”：青铜制兵器称“美金”，铁制农具称“恶金”，印证春秋已用铁农具。'],
+  ['l5', '春秋时期，齐桓公之所以能得到后人称颂，与其重用管仲的哪一做法直接相关？', '管仲曾射中他，他仍不计前嫌、唯才是举', '管仲是他的亲兄弟，按血缘继承相位', '教材P30“相关史事”：管仲曾助公子纠并箭射小白（齐桓公），齐桓公即位后不计前嫌让其主持国政。'],
+  ['l5', '春秋时期晋国常与周边戎狄冲突，哪位大臣向晋君提出了“和戎”主张？', '魏绛', '管仲', '教材P31“相关史事”：晋国大臣魏绛提出“和戎”主张，指出和好有贸易、农桑、休兵等多重益处。'],
+  ['l5', '公元前546年，哪位宋国大夫召集14国代表召开了规模盛大的“弭兵大会”？', '向戌', '孟子', '教材P32“知识拓展”：宋国大夫向戌约集14国召开弭兵大会，晋、楚分享霸权，中原战争大大减少。'],
+  ['l5', '教材P28开篇的“春秋时期青铜牺尊”，牛鼻上穿有一环，这反映出当时？', '人们已开始用穿鼻的方法驯服牛（利于牛耕）', '人们已经普遍使用青铜牛替代铁犁耕地', '教材P28导语：青铜牺尊牛鼻穿环说明人们开始用穿鼻方法驯服牛。'],
+  ['l5', '下列哪一组全部是教材P29明确提到的春秋称霸与崛起政权？', '齐桓公、晋文公、楚庄王，以及末期的吴国、越国', '齐桓公、赵武灵王、秦孝公、楚庄王', '教材P29：先后称霸有齐桓公、晋文公、楚庄王等；末期东南吴国、越国迅速崛起北上争霸。'],
+  ['l5', '春秋时期中原的“诸夏”与周边的“戎”“狄”“蛮”“夷”频繁交往产生了什么新观念？', '华夏认同观念', '门阀政治观念', '教材P31：在频繁往来和密切联系中，周边民族产生了华夏认同观念。'],
+  ['l5', '春秋争霸过程中，强大的诸侯为争夺霸主地位常打出的政治旗号是？', '“尊王攘夷”', '“伐无道，诛暴秦”', '教材P29：一些强大诸侯打出“尊王攘夷”旗号，牵头召集诸侯大会充当盟主。'],
+  ['l5', '教材P31展示的“勾践剑与夫差矛”上分别镌刻有哪几个字？', '“鸠浅”（勾践）和“夫差”', '“田氏”和“三晋”', '教材P31图片说明：剑和矛分别镌刻“鸠浅”（勾践）和“夫差”字样，反映高超铸造工艺。'],
+  ['l5', '东迁洛邑后，周王室虽然权威削弱，但名义上仍然是？', '天下“共主”', '中央集权皇帝', '教材P28：周王名义上仍是天下“共主”，但缺乏经济、军事实力，直接管辖仅在洛邑一带。'],
+  ['l5', '教材P30地图显示，春秋时期“城濮之战”的城濮位于今天的哪里？', '山东鄄城', '山西高平', '教材P30图注：城濮在今山东鄄城；山西高平是战国“长平之战”所在地。'],
+  ['l5', '关于春秋时期经济发展中“金属货币”的表述，准确的是？', '得到了较为广泛的使用', '秦始皇废除六国货币统一用半两钱', '教材P31：商业活动逐渐活跃，金属货币在当时得到了较为广泛的使用。'],
+
+  // ── 第6课 战国时期的社会变革（15题 · 严格依据2024秋版教材P33-38） ──
+  ['l6', '“战国时期”因哪一部典籍得名？该书编者是谁？', '《战国策》，西汉学者刘向', '《史记》，西汉史学家司马迁', '教材P33导语：战国因《战国策》而得名，编者为西汉学者刘向。'],
+  ['l6', '战国时期，赵国国君赵武灵王为增强军力推行的著名改革是？', '胡服骑射', '推恩令', '教材P35“相关史事”：赵武灵王学习北方游牧民族，命部下穿胡服组建骑兵，涌现廉颇、李牧、赵奢等名将。'],
+  ['l6', '战国时期在魏国和楚国率先推行变法的著名人物分别是？', '魏国李悝、楚国吴起', '魏国吴起、楚国李悝', '教材P35：李悝在魏国变法（稳定市场、任用人才）；吴起在楚国变法（剥夺旧贵族特权）。'],
+  ['l6', '公元前260年“长平之战”中，秦军指挥官与赵军主将分别是？', '白起指挥秦军，全歼赵括率领的赵军主力40余万', '蒙恬指挥秦军，全歼廉颇率领的赵军主力40余万', '教材P34“相关史事”：白起指挥秦军在长平之战全歼赵括所率40余万赵军主力。'],
+  ['l6', '与春秋时期相比，战国时期战争的性质发生了怎样的根本变化？', '由争霸转变为兼并', '由兼并转变为尊王攘夷', '教材P33-34：战国诸侯放弃“尊王攘夷”旗号，战争性质由争霸转变为兼并。'],
+  ['l6', '以下哪一组全部属于“商鞅变法”中的“政治”措施？', '确立县制、废除贵族世袭特权、建立户籍制、严明法度', '废除旧土地制度、鼓励耕织、统一度量衡', '教材P35表格：政治4条（县制、废世袭、户籍、严法），经济3条（废旧土地制、鼓励耕织、统一度量衡），军事1条（奖励军功）。'],
+  ['l6', '“商鞅方升”是商鞅变法时期颁行的哪类标准器具？', '标准量器', '标准兵器', '教材P35图片说明：商鞅方升是商鞅变法时颁行的标准量器，印证“统一度量衡”。'],
+  ['l6', '公元前256年主持修建都江堰的李冰，教材中注明的准确官职是？', '蜀郡郡守', '四川刺史', '教材P37：在蜀郡郡守李冰主持下，民众在成都附近的岷江上修建大型水利工程都江堰。'],
+  ['l6', '关于都江堰的工程特点，教材P37的表述是？', '利用地形与水势实现无坝引水的综合性水利工程', '修建高大拦河水坝阻断岷江水流的水库工程', '教材P37：使堤防、分洪、泄洪、排沙、控流合为一个系统，发挥防洪、灌溉、水运作用。'],
+  ['l6', '商鞅出生在哪个诸侯国？他的死因及死后新法命运如何？', '出生于卫国；遭诬陷起兵被杀，但新法继续推行', '出生于秦国；秦孝公死后新法立刻被全部废除', '教材P36“人物扫描”：商鞅生于卫国，“少好刑名之学”，虽死但秦国新法继续推行。'],
+  ['l6', '战国时期“桂陵”“马陵”“长平”三个重要战场分别位于今天的哪里？', '桂陵河南长垣、马陵山东郯城、长平山西高平', '桂陵山西高平、马陵河南长垣、长平山东郯城', '教材P34战国形势图注：长平今山西高平，桂陵今河南长垣，马陵今山东郯城（一说河南范县）。'],
+  ['l6', '教材P38“知识拓展”介绍的秦国加速统一天下的战略策略是？', '远交近攻（先攻韩赵魏，稳住燕齐）', '合纵连横（联合齐楚攻打韩赵魏）', '教材P38：“远交近攻”指战略进攻重点指向较近的韩赵魏，暂时稳住较远的燕齐。'],
+  ['l6', '我国历史开始进入“封建社会”是在哪一时期？', '战国时期', '西周时期', '教材P35明确总结：“战国时期，中国开始进入封建社会。”'],
+  ['l6', '教材P34“战国形势图”中，以下哪一个诸侯国在当时修建了长城？', '赵、燕、齐、魏、秦、楚均筑有长城', '只有秦国修建了长城', '教材P34读地图第2题：图上明确标有秦、赵、燕、齐、魏、楚长城。'],
+  ['l6', '孟子所说的“争地以战，杀人盈野；争城以战，杀人盈城”，是用来形容？', '战国时期惨烈的兼并战争', '春秋时期的弭兵大会', '教材P34：形象写照了战国时期规模大、兵力多、区域广、时间长的残酷战争。'],
+
+  // ── 第7课 百家争鸣（15题 · 严格依据2024秋版教材P39-43） ──
+  ['l7', '老子在周朝担任过的官职以及他提出的处世主张分别是？', '周朝史官（掌管王室典籍）；以退为进，以柔克刚', '周朝太尉（掌管全国军事）；严刑峻法，树立权威', '教材P39：老子姓李名耳字聃，春秋后期楚国人，做过周朝史官，提倡安于柔弱、以退为进、以柔克刚。'],
+  ['l7', '“己所不欲，勿施于人”“己欲立而立人，己欲达而达人”集中体现了孔子的哪一核心思想？', '“仁”', '“道”', '教材P40：孔子将“仁”作为处理人与人关系的最高行为准则和道德规范。'],
+  ['l7', '成语“韦编三绝”讲述的是孔子晚年十分喜欢研读哪一部经典？', '《易》', '《道德经》', '教材P40“相关史事”：孔子晚年喜读《易》，将编连简牍的绳子磨断好几次。'],
+  ['l7', '在教学方面，孔子除了“有教无类”，还提出了哪两项著名教学原则和方法？', '因材施教、举一反三', '格物致知、尊崇儒术', '教材P41：孔子培养了三千弟子，提出因材施教、举一反三等教学原则和方法。'],
+  ['l7', '西汉“海昏侯刘贺墓”出土了哪一部儒家经典的竹简？', '《论语》', '《韩非子》', '教材P41图片：西汉海昏侯刘贺墓出土的《论语》竹简。'],
+  ['l7', '战国时期“百家争鸣”兴起的教育文化背景是？', '“学在官府”格局被打破，私学勃兴', '汉武帝在长安兴办太学', '教材P41：“学在官府”格局被打破，私学勃兴，诸子百家涌现。'],
+  ['l7', '《墨子》中的《经上》《经下》等篇目合称《墨经》，它记载了哪些科学成就？', '数学、力学、光学（如杠杆、小孔成像）及防御器械', '望闻问切四诊法与经络血脉循行', '教材P42“相关史事”：《墨经》记载了杠杆、小孔成像以及城池防御、弩机等制造工艺。'],
+  ['l7', '战国时期，齐国在都城临淄设置的著名招揽人才、聚众讲学的场所是？', '稷下学宫', '太学', '教材P43“知识拓展”：齐国在临淄稷门附近设稷下学宫，荀子曾在此游学。'],
+  ['l7', '下列哪一位战国兵家学者没有被教材列为撰有兵法著作的代表？', '孙武（春秋末期，非战国）', '吴起、孙膑（战国时期）', '教材P42：兵家创始人孙武是春秋末期人；战国时期吴起、孙膑等都撰有兵法著作。'],
+  ['l7', '孟子提出的“大丈夫”精神标准是？', '富贵不能淫，贫贱不能移，威武不能屈', '兼爱非攻，尚贤节俭', '教材P41“学史崇德”：孟子提出“富贵不能淫，贫贱不能移，威武不能屈，此之谓大丈夫”。'],
+  ['l7', '关于战国时期法家与道家代表人物及其主张的配对，正确的是？', '庄子顺应自然和民心追求精神自由；韩非反对空谈仁义强调以法治国', '庄子强调礼法并用明确尊卑等级；韩非提倡兼爱非攻', '教材P42：庄子（道家）追求精神自由和人格独立；韩非（法家集大成者）强调以法治国、中央集权。'],
+  ['l7', '“知之为知之，不知为不知，是知也”“学而不思则罔，思而不学则殆”出自？', '《论语》', '《孟子》', '教材P43课后活动1：均为孔子在《论语》中的著名学习方法名言。'],
+  ['l7', '《孟子·尚贤上》？不对，“列德而尚贤，虽在农与工肆之人，有能则举之”出自哪部书？', '《墨子·尚贤上》', '《荀子》', '教材P43课后活动2：选自《墨子·尚贤上》，体现墨子“选贤能的人治理国家”的主张。'],
+  ['l7', '儒家经典《孟子》中，“民为贵，社稷次之，君为轻”强调的核心理念是？', '得民心才能得天下', '君主权力绝对至上', '教材P41：孟子主张“仁政”，认为得民心才能得天下，拥护正义之战（“仁者无敌”）。'],
+  ['l7', '下列哪一项是老子在“辩证思考”方面的核心观点？', '难和易、长和短、前和后等对立双方能够互相转化', '强调要按西周的制度和文化重建社会秩序', '教材P39：老子善于从正反两面思考问题；按西周礼乐重建秩序是孔子主张。'],
+
+  // ── 第8课 夏商周时期的科技与文化（15题 · 严格依据2024秋版教材P44-49） ──
+  ['l8', '四川成都金沙遗址出土的“太阳神鸟金饰”，其内外两层图案分别是什么？', '内层12条旋转光芒的太阳，外层4只飞鸟', '内层4只飞鸟，外层12条旋转光芒', '教材P44导语：内层周边分布12条旋转齿状光芒，外层由4只相同飞鸟组成。'],
+  ['l8', '《诗经》和《春秋》各自记载了哪一重大天文现象？', '《诗经》前776年日食；《春秋》前613年哈雷彗星', '《诗经》前613年哈雷彗星；《春秋》前776年日食', '教材P44：《诗经》前776年9月6日日食（首次有确切日期）；《春秋》前613年彗星扫过北斗（哈雷彗星）。'],
+  ['l8', '商朝时期逐渐完备的历法，一年分12个月，大月和小月各多少天？', '大月30天，小月29天，闰年增加一个月', '大月31天，小月30天，闰年增加一个月', '教材P44：商朝一年12个月，大月30天，小月29天，闰年增加一个月，甲骨文出现干支纪日。'],
+  ['l8', '我国已发现的商朝有字甲骨数量、单字计数和已识别字数大约分别是？', '约15万片、4400个以上、1500个以上', '约5万片、1500个以上、4400个以上', '教材P45：商朝有字甲骨约15万片，单字计4400个以上，已经识别的字在1500个以上。'],
+  ['l8', '根据教材P46“甲骨文举例”，以下哪组造字方法配对完全正确？', '“日、田”象形，“明、从”会意，“河、柄”形声，“上、下”指事', '“日、明”象形，“河、田”会意，“上、柄”形声', '教材P46表格：日/田象形，明/从会意，河/柄形声，上/下指事。'],
+  ['l8', '司母戊鼎重达832.84千克，在学术界也有学者认为它应称为？', '后母戊鼎', '四羊方尊', '教材P46图片说明：司母戊鼎（又称后母戊鼎）含铜84.77%、锡11.64%、铅2.79%（见P121）。'],
+  ['l8', '西周周成王时期的青铜器“何尊”，其铭文中有哪四个字是目前所见“中国”一词最早的实物见证？', '“宅兹中国”', '“天命玄鸟”', '教材P47：何尊是西周周成王时的青铜器，铭文有“宅兹中国”四字。'],
+  ['l8', '长江上游四川广汉三星堆遗址出土了大量文物，其中哪类文物证明它与中原夏商王朝联系密切？', '中原夏商王朝系统的玉礼器（如玉璋）和青铜器', '秦始皇陵兵马俑和圆形方孔半两钱', '教材P47：三星堆出土了与夏商时期其他地区形制大体一致的玉璋等玉礼器与青铜器。'],
+  ['l8', '1978年出土于湖北随州的战国“曾侯乙编钟”，全套共有多少件？如何悬挂？', '共65件，分3层8组', '共36件，分2层6组', '教材P49“知识拓展”：全套65件（上层19件钮钟，中下层45件甬钟和1件镈钟），铭文3700多字。'],
+  ['l8', '《黄帝内经》基本内容约写成于何时？在何时期一直有增补修订？', '战国后期写成，西汉时期一直有增补修订', '东汉末年写成，三国时期一直有增补修订', '教材P45“相关史事”：托名“黄帝”，战国后期基本写成，西汉时一直有增补修订。'],
+  ['l8', '扁鹊除了总结出“望、闻、问、切”四诊法，教材P45还提到他发明了？', '切脉诊法', '麻沸散与五禽戏', '教材P45：扁鹊发明了切脉诊法，使用望闻问切四诊法。'],
+  ['l8', '《诗经》共收录诗歌多少篇？由哪三部分组成？', '305篇，“风”“雅”“颂”', '300篇，“赋”“比”“兴”', '教材P48：《诗经》共有305篇诗歌，分为“风”“雅”“颂”三部分。'],
+  ['l8', '“岂曰无衣？与子同裳。王于兴师，修我甲兵，与子偕行。”这句诗出自？', '《诗经·秦风·无衣》', '屈原《离骚》', '教材P48“材料研读”：出自《诗经·秦风·无衣》，反映春秋战国时期的战争与同仇敌忾。'],
+  ['l8', '屈原投汨罗江自尽的年份与直接历史事件是？', '公元前278年，楚国都城被秦军占领', '公元前221年，秦王嬴政灭掉六国', '教材P48“学史崇德”：公元前278年楚都城被秦军占领，屈原五月初五投汨罗江自尽。'],
+  ['l8', '商周时期青铜器铸造使用的核心合金元素是？', '铜、锡、铅', '铁、铜、铝', '教材P46：工匠能准确掌握铜、锡、铅的比例制作器具，铸造业由国家掌控。'],
+
+  // ── 第9课 秦统一中国（15题 · 严格依据2024秋版教材P52-57） ──
+  ['l9', '秦灭六国的正确时间跨度与顺序是？', '公元前230—前221年：韩、赵、魏、楚、燕、齐', '公元前235—前221年：齐、燕、楚、魏、赵、韩', '教材P52-53形势图：前230韩、前228赵、前225魏、前223楚、前222燕、前221齐。'],
+  ['l9', '秦始皇为表示皇帝的独尊地位，规定自称、命令、印章分别称作什么？', '自称“朕”，命令称“制”“诏”，印章称“玺”', '自称“寡人”，命令称“旨”，印章称“宝”', '教材P53“相关史事”：朕、制/诏、玺，且他人不许使用，这些规定被历代王朝沿用。'],
+  ['l9', '秦朝统一后在全国范围内推行郡县制，最初全国分为多少郡？后增至多少郡？', '初分36郡，后增至40多郡', '初分13州部，后增至36郡', '教材P54：秦朝全国分为36郡，后增至40多郡；13州部是汉武帝设立的刺史监察区。'],
+  ['l9', '秦始皇派丞相李斯等人统一文字为小篆，后来社会上又流行起哪一种更加简易的字体？', '隶书', '楷书', '教材P54注释①：李斯等整理大篆为小篆；后来社会上又流行起更加简易的隶书。'],
+  ['l9', '秦始皇统一货币时，废除六国货币，在全国统一流通的是？', '秦国的圆形方孔半两钱', '西汉的五铢钱', '教材P55：以秦国圆形方孔半两钱作为统一货币，该形制为历代王朝沿用。'],
+  ['l9', '秦始皇在岭南及东南沿海地区统一后，新设置的三个郡是？', '桂林郡、南海郡、象郡', '武威郡、张掖郡、酒泉郡', '教材P56：岭南设桂林、南海、象三郡；武威、张掖、酒泉、敦煌是西汉河西四郡。'],
+  ['l9', '秦朝派哪位大将北击匈奴，并在原有北方诸侯国长城基础上修筑了“万里长城”？', '蒙恬', '王翦', '教材P56：派大将蒙恬北击匈奴，修筑西起临洮（今甘肃岷县）、东到辽东的长城。'],
+  ['l9', '教材P55“材料研读”引《史记·秦始皇本纪》：“一法度衡石丈尺。车同轨。书同文字。”这包含哪三项措施？', '统一度量衡、统一车轨、统一文字', '统一货币、统一历法、修筑长城', '教材P55：“衡石丈尺”指度量衡，“车同轨”指车轨道路，“书同文字”指统一文字。'],
+  ['l9', '灵渠沟通了哪两条具体河流，把长江和珠江两大水系连接起来？', '湘江和漓江', '汉江和漓江', '教材P55：开凿灵渠沟通湘江和漓江，连接长江和珠江两大水系。'],
+  ['l9', '秦王嬴政用人不分籍贯出身，下列两位人物原本分别来自哪国？', '李斯原是楚国小吏，尉缭相传是魏国布衣', '李斯原是韩国公子，尉缭原是齐国大夫', '教材P52“相关史事”：嬴政重用楚人李斯、魏人尉缭，为得韩非下令攻韩。'],
+  ['l9', '秦朝疆域中，西部的“陇西郡”与北部的“九原郡”治所分别位于今天？', '陇西今甘肃临洮，九原今内蒙古包头', '陇西今陕西咸阳，九原今山西大同', '教材P56形势图图注：陇西郡治今甘肃临洮，九原郡治今内蒙古包头，辽东郡治今辽宁辽阳。'],
+  ['l9', '1974年发现的秦始皇陵兵马俑，位于骊山陵东侧多少米处？埋葬约多少件陶制武士俑？', '东侧1500米处，8000余件陶制武士俑', '西侧500米处，3000余件陶制武士俑', '教材P57“知识拓展”：陵墓东侧1500米处发现三座大型葬坑，8000余件陶制武士俑。'],
+  ['l9', '秦朝建立的三公九卿制中，“九卿”主要掌管什么事务？', '财政、宫廷等事务', '军事统帅和监察百官', '教材P53：三公（丞相、太尉、御史大夫）分别掌行政、军事、监察；九卿掌财政、宫廷等事务。'],
+  ['l9', '秦灭六国的最后一年（前221年）和攻灭的最后一个国家是？', '公元前221年，齐国', '公元前222年，燕国', '教材P53地图：前222年灭燕，前221年灭齐完成统一。'],
+  ['l9', '秦统一全国的根本历史意义是？', '结束了春秋战国长期分裂混乱局面，建立我国历史上第一个统一多民族封建国家', '开创了西周以来的分封制和世袭制', '教材P52：秦的统一是历史发展的必然结果，建立起我国历史上第一个统一多民族的封建国家。'],
+
+  // ── 第10课 秦末农民大起义（15题 · 严格依据2024秋版教材P58-62） ──
+  ['l10', '教材P58“相关史事”指出，秦朝当时全国人口约2000万，每年服役的成年男子约有多少？', '300万左右', '50万左右', '教材P58：修建骊山陵和阿房宫70多万、征南方50万、北击匈奴与修长城40万，每年服役成年男子达300万左右。'],
+  ['l10', '秦始皇“焚书坑儒”时，哪些书籍不在烧毁之列？', '秦国史书及医药、种植、占卜之类书籍', '各国史书及儒家《诗》《书》经典', '教材P59：烧毁各国史书和民间诸子百家著作，仅留秦史及医药、种植、占卜类书籍。'],
+  ['l10', '秦始皇将非议朝政的多少名儒生和方士全部坑杀？', '460多个', '100多个', '教材P59：又将非议朝政的460多个儒生和方士全部坑杀，即“焚书坑儒”。'],
+  ['l10', '秦始皇在巡游途中病死和陈胜、吴广起义爆发的年份分别是？', '前210年秦始皇病死，前209年大泽乡起义', '前209年秦始皇病死，前207年大泽乡起义', '教材P59：公元前210年秦始皇病死，秦二世继位后压迫更残酷；前209年陈胜、吴广起义。'],
+  ['l10', '大泽乡起义中，有多少名农民被征发去戍守渔阳（今北京）？', '900多个农民', '2万多个农民', '教材P59：900多个农民赴渔阳戍守，在大泽乡（今安徽宿州）遇雨误期，按律当斩。'],
+  ['l10', '陈胜、吴广在大泽乡起义后，陈胜自立与吴广的职务分别是？', '陈胜自立为将军，吴广为都尉', '陈胜自称为皇帝，吴广为丞相', '教材P61“人物扫描”：起义初陈胜自立为将军，吴广为都尉；攻占陈县后陈胜称王建立张楚政权。'],
+  ['l10', '陈胜、吴广的最终结局是怎样的？', '吴广在荥阳被部将杀死，陈胜退却时被车夫杀害', '二人最终共同攻入咸阳逼降秦王子婴', '教材P61“人物扫描”：吴广打到荥阳时被部将杀死，陈胜退却时被车夫杀害。'],
+  ['l10', '公元前207年巨鹿之战中，项羽面对30万秦军，率领多少援军渡过哪条河后“破釜沉舟”？', '率领2万人，渡过漳水', '率领5000人，渡过黄河', '教材P61“相关史事”：项羽杀主将后率2万人渡过漳水，命将士破釜沉舟，全歼秦军主力。'],
+  ['l10', '秦二世为镇压陈胜起义军，紧急武装了哪些人进行反击？', '建造骊山陵的几十万刑徒', '刚从长城调回的30万蒙恬精兵', '教材P60：秦二世紧急把建造骊山陵的几十万刑徒武装起来进行反击。'],
+  ['l10', '教材P60“材料研读”引《过秦论》的作者是谁？', '贾谊', '陆贾', '教材P60：西汉贾谊著《过秦论》，论述秦朝施政与陈胜吴广起义的关系。'],
+  ['l10', '大泽乡（起义地）与巨鹿（决战地）分别位于今天的哪两个省？', '安徽宿州、河北平乡', '河南周口、河北平乡', '教材P60地图图注：大泽乡今安徽宿州，陈今河南周口，巨鹿今河北平乡。'],
+  ['l10', '司马迁在《史记》中评价陈胜起义：“陈胜虽已死，其所置遣侯王将相竟亡秦，由涉首事也。”其中“涉”指？', '陈胜（字涉）', '吴广（字叔）', '教材P61“人物扫描”：陈胜字涉（阳城人，今河南登封）；吴广字叔（阳夏人，今河南太康）。'],
+  ['l10', '课后活动第1题列出的举措中，哪一组“全部与秦朝速亡有关联”？', '焚书坑儒、修建长城、强征赋税、严刑苛法、修骊山陵', '行郡县制、统一文字、统一货币', '教材P62课后活动：郡县制、统一文字货币是巩固统一积极措施，不会导致速亡。'],
+  ['l10', '教材P62“知识拓展”中，下列哪位人物属于“市井平民”加入反秦浪潮？', '樊哙和周勃', '萧何和曹参', '教材P62：萧何、曹参为秦吏；叔孙通为儒士；樊哙、周勃为市井平民。'],
+  ['l10', '陈胜、吴广起义爆发后，在攻占哪座城池后建立了“张楚”政权？', '陈县（今河南周口）', '沛县（今江苏沛县）', '教材P60：攻占陈县后陈胜称王，建立张楚政权；沛县是刘邦起兵地。'],
+
+  // ── 第11课 西汉建立和“文景之治”（15题 · 严格依据2024秋版教材P63-66） ──
+  ['l11', '刘邦进入咸阳后与百姓“约法三章”的具体内容是？', '“杀人者死，伤人及盗抵罪。余悉除去秦法。”', '“轻徭薄赋，把田租定为三十税一。”', '教材P63“相关史事”：约法三章指杀人者死、伤人及盗抵罪，其余秦法全部废除。'],
+  ['l11', '楚汉之争中刘邦总结获胜原因：“运筹帷幄不如张良，治理国家不如萧何，统军作战不如……”？', '韩信', '周亚夫', '教材P63：汉初三杰为张良、萧何、韩信；周亚夫是汉景帝平定七国之乱名将。'],
+  ['l11', '楚汉战争历时多久？最后的决定性战役发生在哪里？', '历时四年；垓下（今安徽灵璧东南）', '历时十年；巨鹿（今河北平乡）', '教材P63：双方在垓下决战，楚汉战争历时四年，公元前202年刘邦建西汉定都长安。'],
+  ['l11', '汉初，劝说汉高祖“居马上得之，宁可以马上治之乎？”并著书总结秦亡汉兴教训的大臣是？', '陆贾', '贾谊', '教材P64“相关史事”：陆贾劝谏汉高祖；贾谊和晁错是汉文帝时期上书提倡以农为本的大臣。'],
+  ['l11', '汉高祖时期与文帝、景帝时期的田租税率分别是？', '汉高祖十五税一，文景三十税一', '汉高祖三十税一，文景十五税一', '教材P64-65：汉高祖定为十五税一，文帝、景帝进一步降到三十税一（有的年份还免田租）。'],
+  ['l11', '汉景帝即位后，为发展农业下诏准许缺少耕地的农户如何安置？', '迁到耕地有余、水利条件好的地方', '全部迁往京师长安一带经商', '教材P64-65：汉文帝提倡以农为本、关心农桑；汉景帝准许缺少耕地的农户迁往耕地有余、水利条件好的地方。'],
+  ['l11', '汉景帝时期，西汉与匈奴之间的经济交流新变化是？', '开通边境贸易，各族往来更加频繁', '彻底灭亡匈奴并设西域都护府', '教材P65：汉景帝时西汉与匈奴开通边境贸易；漠北战役与设西域都护府分别在汉武帝、汉宣帝时。'],
+  ['l11', '汉文帝以节俭著称，他要求修建自己陵墓时只允许用什么器物陪葬？', '瓦器（不许用金、银、铜装饰）', '大量青铜鼎与兵马俑', '教材P65“相关史事”：汉文帝拒绝千里马，修建陵墓只许用瓦器。'],
+  ['l11', '每逢灾荒之年，文帝和景帝为保障民众温饱采取的救灾措施是？', '积极赈济灾民，开放皇家专有的山林池泽', '把田租提高到十五税一以充实国库', '教材P65：朝廷不仅积极赈济，还开放皇家山林池泽给百姓谋生。'],
+  ['l11', '马王堆汉墓（长沙国丞相轪侯利苍夫人辛追墓）出土的“素纱单衣”重量不到多少克？', '50克', '500克', '教材P66“知识拓展”：薄如蝉翼的素纱单衣重量不到50克，反映西汉高超丝织水平。'],
+  ['l11', '汉文帝时期上书建议“驱民而归之农，皆著于本”和“务民于农桑，薄赋敛”的两位大臣分别是？', '贾谊、晁错', '主父偃、董仲舒', '教材P66课后活动1：文帝采纳贾谊和晁错建议，提倡以农为本。'],
+  ['l11', '教材P63导语展示的刻有“汉并天下”“与天久长”的西汉建筑构件称作？', '瓦当', '砖画', '教材P63：瓦当是屋顶每行瓦最前端的挡片，起遮挡装饰作用。'],
+  ['l11', '西汉建立之初，出现“连皇帝的马车也配不齐毛色相同的四匹马，有些将相出行只乘牛车”的直接原因是？', '秦的暴政和秦末战乱导致经济凋敝', '外戚王莽篡汉导致社会动荡', '教材P64：描绘的是西汉建立之初的残破荒凉景象。'],
+  ['l11', '“文景之治”的准确历史出处《汉书·景帝纪》中，形容这一时期的文字是？', '“至于移风易俗，黎民醇厚”', '“京师之钱累巨万”', '教材P65“材料研读”：引用《汉书·景帝纪》赞誉文景五六十载的清明安定局面。'],
+  ['l11', '汉初统治者采取“休养生息”政策的指导思想是？', '清静无为（道家）', '严刑峻法（法家）', '教材P64：汉高祖吸取秦速亡教训，主张清静无为，采取休养生息政策。'],
+
+  // ── 第12课 大一统王朝的巩固（15题 · 严格依据2024秋版教材P67-72） ──
+  ['l12', '西汉建立后，汉高祖在地方上实行的政治制度是？', '郡国并行制度（郡县与分封并存）', '全面郡县制（废除一切封国）', '教材P67“相关史事”：汉高祖继续实行郡县制，又分封一些诸侯王，即郡国并行制。'],
+  ['l12', '汉景帝采纳谁的建议削夺王国封地，从而引发了公元前154年的“七国之乱”？', '晁错', '主父偃', '教材P67“相关史事”：汉景帝听晁错建议削藩引发七国之乱；汉武帝听主父偃建议推行“推恩令”。'],
+  ['l12', '汉武帝建立“刺史制度”，把全国划分为多少个州部？', '13个州部', '36个郡', '教材P68“相关史事”：全国划为13个州部，每州部派刺史一人定期巡视监察。'],
+  ['l12', '汉武帝时期发明的新型播种工具“耧车”，可以一次完成哪三道工序？', '开沟、播种、掩土', '耕地、除草、灌溉', '教材P68注释①：一人扶耧，可将开沟、播种、掩土三道工序一次完成。'],
+  ['l12', '教材P68展示的“满城汉墓出土的长信宫灯”反映了汉武帝时期哪一领域的进步？', '手工业（冶炼、铸造工艺）', '农业播种技术', '教材P68：长信宫灯与耧车并列展示，体现汉代手工业高超技艺。'],
+  ['l12', '汉武帝在经济管控中，除统一铸五铢钱、盐铁和酒官营专卖外，还对商人征收什么税？', '车船税', '三十税一', '教材P69：下令对商人征收车船税，并在全国统一调配物资、平抑物价。'],
+  ['l12', '董仲舒向汉武帝建议：“诸不在六艺之科孔子之术者，皆绝其道，勿使并进。”其中“六艺之科孔子之术”指？', '儒家学说', '道家学说', '教材P69“材料研读”：建议将儒家学说立为正统思想，在长安兴办太学。'],
+  ['l12', '漠北战役发生在哪一年？匈奴此前是在哪位单于率领下统一漠北的？', '公元前119年；冒顿单于', '公元前138年；冒顿单于', '教材P70：秦末汉初匈奴在冒顿单于率领下统一漠北；前119年汉武帝发起漠北战役。'],
+  ['l12', '西汉在河西走廊设置的“河西四郡”自东向西准确排列是？', '武威、张掖、酒泉、敦煌', '敦煌、酒泉、张掖、武威', '教材P70-71地图：河西四郡东起武威，经张掖、酒泉，西至敦煌（均在今甘肃）。'],
+  ['l12', '汉武帝时期，在南方越族聚居地区设置了南海、合浦、交阯等多少个郡？', '九郡', '三郡', '教材P71“相关史事”：秦在岭南设3郡；汉武帝在南方越族区设南海、合浦、交阯等9郡。'],
+  ['l12', '秦汉时期，我国西南地区的“夜郎、滇”等被统称为？', '“西南夷”', '“西域都护”', '教材P71“相关史事”：汉武帝派人联络西南夷，夜郎主动归附西汉。'],
+  ['l12', '汉武帝在位时期，完善形成了一种由各郡国按人口比例推举有道德、有才能者的选官制度，称作？', '察举制', '科举制', '教材P72“知识拓展”：汉文帝曾采用推荐选官，汉武帝加以完善形成察举制。'],
+  ['l12', '关于卫青与霍去病的表述，符合教材P70“人物扫描”的是？', '卫青是霍去病的舅舅，卫青七次、霍去病六次北击匈奴', '霍去病是卫青的舅舅，两人各三次北击匈奴', '教材P70：霍去病是卫青的外甥；“匈奴未灭，无以家为也”出自霍去病。'],
+  ['l12', '汉武帝沿用汉初政策，削弱“地方豪强势力”的举措之一是？', '将一些郡国豪强迁往京师一带', '下令郡国豪强就地分封侯国', '教材P68：迁往京师打破其经营多年的社会关系，削弱豪强势力。'],
+  ['l12', '《史记·平准书》记载“京师之钱累巨万，贯朽而不可校”，说明文景时期的积累为汉武帝奠定了？', '物质基础', '思想正统基础', '教材P67导语：西汉经过70多年发展，府库充盈，为汉武帝巩固大一统奠定物质基础。'],
+
+  // ── 第13课 东汉的兴衰（15题 · 严格依据2024秋版教材P73-77） ──
+  ['l13', '公元9年外戚王莽建立新朝、西汉灭亡；西汉宗室刘秀以什么为旗号起兵并在25年建东汉？', '以“复汉”为旗号', '以“太平道”为旗号', '教材P73：刘秀以“复汉”为旗号与各地起义军共同反抗王莽，25年称帝定都洛阳。'],
+  ['l13', '教材P73关于“外戚”的准确注释定义是？', '皇帝的母族、妻族', '皇帝的同姓宗室诸王', '教材P73注释①：外戚指皇帝的母族、妻族。'],
+  ['l13', '东汉时期，“二牛一人一犁”耕作法与哪位人物治理黄河一起推动了农业发展？', '王景', '李冰', '教材P74：东汉用二牛一人一犁耕作方法，王景受命治理黄河使淹没土地变良田。'],
+  ['l13', '东汉发明的“水排”是一项重要的手工业发明，它的用途是？', '利用水力鼓风冶铁', '利用水力推动磨坊舂米', '教材P74：水排利用水力鼓风冶铁，提高了冶炼质量。'],
+  ['l13', '教材P75“相关史事”记载，独揽朝政20余年、毒死年幼汉质帝的东汉“跋扈将军”外戚是？', '梁冀', '王莽', '教材P75：外戚梁冀先后立三个皇帝，因汉质帝斥其“跋扈将军”而在面食中下毒害死他。'],
+  ['l13', '东汉中期以后“外戚与宦官交替专权”反复出现，他们对政局造成的直接危害是？', '政治腐朽不堪，民生困苦，社会混乱', '促进了光武中兴与西汉鼎盛', '教材P75：两派轮流把持朝政，任用亲信，诛杀异己，竭力搜刮民财。'],
+  ['l13', '张角创立的太平道，在184年发动黄巾起义前把几十万信徒按军事组织编成了多少“方”？', '36方', '13方', '教材P76“相关史事”：按军事组织编成36方，大方一万多人，小方六七千人。'],
+  ['l13', '黄巾起义的主力最终在多久后被镇压下去？余部又坚持斗争了多久？', '主力历时9个月被镇压，余部坚持20多年', '主力历时4年被镇压，余部坚持10多年', '教材P76：历时9个月主力被镇压，余部坚持斗争20多年，使东汉名存实亡。'],
+  ['l13', '黄巾起义爆发后，东汉王朝为加强对地方的统治采取了什么官制变动？结果如何？', '改刺史为州牧，结果州牧割据加速东汉瓦解', '废除郡县制恢复分封，结果平定所有叛乱', '教材P77“知识拓展”：改刺史为州牧统领地方军政，地位在郡守之上，形成州牧割据。'],
+  ['l13', '教材P75展示的“东汉绿釉陶水亭”，上层四角有张弩控弦的武士守卫，它是哪一社会现象的写照？', '豪强大族拥有私人武装', '东汉朝廷严格禁止民间拥有武器', '教材P75图片说明：体现豪强大族拥有私人武装及娱乐生活。'],
+  ['l13', '教材P74《后汉书》描述“天下安平，人无徭役，岁比登稔，百姓殷富”形容的是？', '光武中兴', '文景之治', '教材P74“相关史事”：东汉初期人口和垦田恢复，史称“光武中兴”。'],
+  ['l13', '东汉时期“东汉击鼓说唱俑”出土于今天的哪个省？', '四川省', '河南省', '教材P77图片说明：出土于四川的东汉击鼓说唱俑。'],
+  ['l13', '“小民发如韭，剪复生；头如鸡，割复鸣”这首东汉民谣反映出？', '底层民众不畏强权、顽强反抗的情绪', '民众对王莽改制的热烈拥护', '教材P76“材料研读”：生动体现了民众在黑暗统治下的反抗意识。'],
+  ['l13', '光武帝刘秀在巩固统治措施中，为“缓和民族矛盾”而采取的是？', '允许北方各族内迁', '合并郡县、裁减官员', '教材P74：合并郡县裁减官员针对政务与吏治；允许北方各族内迁针对民族矛盾。'],
+  ['l13', '184年农历是干支纪年法中的哪一年？这一年也出现在黄巾起义口号中。', '甲子年', '乙丑年', '教材P76与P122：“岁在甲子，天下大吉”，对应公元纪年184年。'],
+
+  // ── 第14课 丝绸之路的开通与经营西域（15题 · 严格依据2024秋版教材P78-83） ──
+  ['l14', '教材P78注释①明确区分了“狭义”与“广义”的西域，狭义的西域指？', '阳关和玉门关以西、葱岭以东的天山南北地区（今新疆）', '河西走廊以东、长安以西的关中平原', '教材P78注释①：广义西域还包括中亚、西亚、印度半岛、欧洲东部等广大地区。'],
+  ['l14', '张骞原本在汉朝担任的官职是？第一次出使西域被匈奴扣留了多久？', '郎官；去程10余年，归途1年多', '刺史；去程1年多，归途10余年', '教材P78-79：张骞本是郎官（护卫宫殿门户），两次被抓，分别扣留10余年和1年多。'],
+  ['l14', '公元前119年张骞第二次出使西域，率领多少人的使团，主要走访了哪个国家？', '300多人；走访乌孙等西域许多地方', '100多人；专程联络大月氏夹击匈奴', '教材P78-79：前138年100多人联络大月氏；前119年300多人携牛羊金币丝绸走访乌孙等国。'],
+  ['l14', '公元前60年，西汉朝廷设置“西域都护府”的治所位于哪里？', '乌垒城（今新疆轮台）', '鄯善（今新疆鄯善）', '教材P82及P74地图：西域都护府设于乌垒城（今新疆轮台）；123年改西域长史府，东汉后期治今新疆鄯善。'],
+  ['l14', '西域都护的管辖范围不仅包括今新疆，还包括哪个湖泊以东、以南的广大地区？', '巴尔喀什湖', '贝加尔湖', '教材P82：西域都护管辖范围包括今新疆及巴尔喀什湖以东、以南的广大地区。'],
+  ['l14', '东汉派兵出击匈奴并派班超出使西域的年份是？班超在西域经营了多久？', '73年；经营30多年，71岁回到中原', '123年；经营10多年，50岁回到中原', '教材P82：73年出使，班超去世后其子班勇继承父业；123年改设西域长史府。'],
+  ['l14', '班超派甘英出使大秦（罗马帝国），甘英到达哪里后受阻未能继续前行？', '安息', '大夏', '教材P82：甘英到达安息（今伊朗高原和两河流域）后受阻，但开辟了通往西亚的路线。'],
+  ['l14', '下列哪一组地名属于教材P80“丝绸之路图”中注明的汉代地名与今地对应？', '疏勒（喀什）、鄯善（若羌）、康居（锡尔河一带）', '疏勒（和田）、楼兰（敦煌）、塞琉西亚（罗马）', '教材P80图注：疏勒今喀什、鄯善今若羌、塞琉西亚今伊拉克巴格达、大秦今地中海地区。'],
+  ['l14', '教材P81“汉朝海上航路图”中，汉代海上丝绸之路最重要的两个东南沿海出发港口是？', '徐闻、合浦、番禺（今广东广州）', '天津、威海、宁波', '教材P81地图明确标示了东南沿海港口徐闻、合浦、番禺。'],
+  ['l14', '“西汉鎏金铜马”是参照西域哪一地区的良种马精制而成？', '大宛（汗血马）', '乌孙', '教材P80图片说明：西汉鎏金铜马以大宛产的汗血马为参照精制而成。'],
+  ['l14', '《史记·大宛列传》称“然张骞凿空”，这说明其后往来西域的使者都自称什么以取信于外国？', '博望侯', '西域都护', '教材P79“材料研读”：后使往者皆称“博望侯”，以为质于外国。'],
+  ['l14', '下列通过丝绸之路传入中原的物品，教材P81列出的完整清单包括？', '核桃、葡萄、石榴、苜蓿、良种马、香料、玻璃、宝石', '丝绸、漆器、开渠凿井与铸铁技术', '教材P81：明确区分汉朝传出（丝绸、漆器及开渠凿井铸铁技术）与西域传入物品。'],
+  ['l14', '东汉时期出土于新疆、用隶书织有“延年益寿大宜子孙”吉祥语的纺织文物是？', '东汉锦袜', '素纱单衣', '教材P80图片说明：东汉锦袜出土于新疆，五色丝线织成。'],
+  ['l14', '班超“投笔从戎”之前，原本在官府做什么工作维持生计？', '抄写文书', '护卫宫殿门户', '教材P82“相关史事”：班超曾为官府抄写文书；护卫宫殿门户（郎官）是张骞早年职务。'],
+  ['l14', '教材P83“知识拓展”指出，中国南海诸岛包括哪四大群岛？', '东沙、西沙、中沙、南沙群岛', '东沙、北沙、西沙、南沙群岛', '教材P83：秦汉时期中国已有大规模远洋航海通商活动，最早发现、命名并管辖南海诸岛。'],
+
+  // ── 第15课 秦汉时期的科技与文化（15题 · 严格依据2024秋版教材P84-89） ──
+  ['l15', '105年改进造纸术的蔡伦，曾被封为什么侯？故其纸称“蔡侯纸”？', '龙亭侯', '博望侯', '教材P84“人物扫描”：蔡伦（桂阳人，今湖南耒阳）被封“龙亭侯”；博望侯是张骞。'],
+  ['l15', '教材P84导语中，向汉武帝上书使用了“三千片简牍、需要两个人抬动”的人物是谁？', '东方朔', '司马迁', '教材P84：西汉东方朔上书用三千片简牍，说明简牍笨重、亟需轻便书写材料。'],
+  ['l15', '甘肃哪一汉墓出土了“西汉纸地图”，证实西汉时期已经掌握造纸基本方法？', '天水放马滩汉墓', '长沙马王堆汉墓', '教材P84图片：天水放马滩汉墓出土西汉纸地图；马王堆汉墓出土帛书、素纱单衣。'],
+  ['l15', '教材P86介绍的“西汉经穴漆人”的历史地位是？', '迄今我国发现最早最完整的人体经穴模型', '最早使用全身麻醉药的手术记录', '教材P86图片说明：西汉经穴漆人展现西汉医学水平。'],
+  ['l15', '《九章算术》最晚成书于哪个时期？内容主要包括哪些领域？', '东汉时期；解决实际问题的算术、代数、几何等', '西汉时期；只记录天文历法与节气推算', '教材P86：《九章算术》最晚成书于东汉，注重实际应用，是当时世界先进的数学著作。'],
+  ['l15', '东汉时期，撰写《汉书》、开创我国“第一部纪传体断代史”的史学家是谁？', '班固等人', '司马迁', '教材P87“相关史事”：东汉班固等人著《汉书》（汉高祖至王莽），我国第一部纪传体断代史。'],
+  ['l15', '教材P87对“纪传体”体裁的注释中，“本纪”和“志/书”分别记录什么？', '本纪按年编帝王传记及大事；志或书记录各种制度', '本纪用表格列世系；志或书专门记下层人物', '教材P87注释①：纪=帝王传记及大事，传=各类人物，志/书=各种制度，表=世系人物和史事。'],
+  ['l15', '司马迁在给朋友回信中留下的不朽名言是？', '“人固有一死，死有重于泰山，或轻于鸿毛。”', '“匈奴未灭，无以家为也。”', '教材P87“学史崇德”：司马迁遭酷刑后出狱仍坚持完成《史记》。'],
+  ['l15', '东汉末年，在汉中、巴蜀地区创立“五斗米道”并在四川成都青城山修道的是？', '张陵', '张角', '教材P88：张角在北方创太平道（以治病传道）；张陵在汉中巴蜀创五斗米道。'],
+  ['l15', '东汉批判“君权天授、神仙方术”、体现朴素唯物主义思想倾向的《论衡》作者是？', '王充', '范缜', '教材P88“相关史事”：东汉王充著《论衡》；南朝范缜著《神灭论》。'],
+  ['l15', '两汉文学成就的突出代表是？', '汉赋和乐府诗', '《诗经》和楚辞', '教材P89“知识拓展”：西汉赋讲究铺陈排比、辞藻华丽；东汉描写社会现实的赋增多；另有乐府诗。'],
+  ['l15', '张仲景《伤寒杂病论》在临床诊断与治疗上提出的原则是？', '辨证分析病情，对症治疗，发展“治未病”思想', '发明麻沸散，行外科手术并创编五禽戏', '教材P85：张仲景被称为“医圣”，是中医临床理论体系开创者。'],
+  ['l15', '教材P86介绍的“秦简九九表”反映了秦朝哪一方面的发展？', '对乘法口诀的推广和应用', '对《九章算术》的全面修订', '教材P86图片说明：简上抄录了较完整的乘法口诀。'],
+  ['l15', '东汉科学家张衡改进和发明的两件仪器各自的作用是？', '浑天仪演示日月星辰运行；候风地动仪测验地震方位', '浑天仪测验地震方位；候风地动仪演示星辰运行', '教材P86“相关史事”：东汉张衡在前人基础上改进浑天仪，发明候风地动仪。'],
+  ['l15', '《氾胜之书》提出了哪些重要的农业生产方法？', '改良土壤、适度施肥、合理密植', '育秧移栽、麦稻兼作、双季稻', '教材P86：《氾胜之书》为秦汉农书；育秧移栽、双季稻是东晋南朝江南开发成就。'],
+
+  // ── 第16课 三国鼎立（15题 · 严格依据2024秋版教材P92-97） ──
+  ['l16', '官渡决战前夕，袁绍哪位谋士投奔曹操并献计夜袭乌巢烧毁袁军粮草？', '许攸', '荀彧', '教材P93“相关史事”与P123：许攸告知袁军辎重屯于乌巢，曹操亲率5000精兵夜袭成功。'],
+  ['l16', '教材P92提到，曹操除了“挟天子以令诸侯”和屯田外，还收编了哪支精锐壮大了队伍？', '青州黄巾军精锐', '鲜卑拓跋部骑兵', '教材P92：收编投降的青州黄巾军精锐，壮大了军事力量。'],
+  ['l16', '官渡之战的主战场“官渡”和赤壁之战的“赤壁”分别位于今天的哪里？', '官渡今河南中牟，赤壁今湖北嘉鱼', '官渡今湖北嘉鱼，赤壁今河南中牟', '教材P93、P94地图图注：官渡在今河南中牟，赤壁在今湖北嘉鱼。'],
+  ['l16', '赤壁之战双方兵力悬殊，教材P94记载曹军与孙刘联军的人数大约分别是？', '曹军20余万，孙刘联军约5万', '曹军90万，孙刘联军约8万', '教材P94：赤壁之战曹军20余万、孙刘联军约5万；淝水之战才是前秦90万、东晋8万。'],
+  ['l16', '赤壁之战中，周瑜采纳谁的建议实施诈降计策和火攻战术？', '黄盖', '周仓', '教材P94：周瑜采纳部下黄盖的建议，率数十艘满载柴草的船冲向曹营点火。'],
+  ['l16', '赤壁之战后，曹操又扫平了哪一地区的割据势力才真正完成北方统一？', '关中', '河西走廊', '教材P95：赤壁之战后，曹操转而经营关中，扫平关中割据势力，完成北方统一。'],
+  ['l16', '教材P95“《柳龙骨车》中的牛转翻车”说明曹魏时期谁改进了汲水工具翻车？', '马钧', '祖冲之', '教材P95图片说明：曹魏马钧改进翻车，既轻巧又便于操作。'],
+  ['l16', '关于吴国建立的时间，2024版教材P95正文及注释⑥的表述是？', '222年孙权称吴王，229年称帝吴国建立（也有学者将222年作为建立时间）', '220年孙权称帝，221年定都建业', '教材P95：222年称吴王，229年称帝（标志三国鼎立正式形成），都城建业（今江苏南京）。'],
+  ['l16', '教材P96地图《三国鼎立形势图（262年）》显示，三国时期“西域长史府”的治所位于？', '今新疆罗布泊西北', '今新疆轮台（乌垒城）', '教材P96地图图注与P74对比：东汉在鄯善，三国时期西域长史府治今新疆罗布泊西北。'],
+  ['l16', '教材P97“知识拓展”讲述诸葛亮平定“南中”（今四川大渡河以南和云贵一带）采用的策略是？', '七擒孟获（“攻心为上”）', '火烧连营（“声东击西”）', '教材P97：诸葛亮采取“攻心为上”策略七擒孟获，稳定战略后方。'],
+  ['l16', '曹操《蒿里行》“白骨露于野，千里无鸡鸣”描绘的是哪一时期的社会景象？', '东汉末年军阀割据混战', '西汉文景之治初期', '教材P97课后活动1：反映东汉末期战乱频仍、生灵涂炭。'],
+  ['l16', '教材P92导语提到京剧《捉放曹》中的曹操形象是白脸奸臣，它来源于？', '小说《三国演义》的艺术加工', '陈寿《三国志》的客观实录', '教材P92：需注意区分文学艺术加工形象与史书真实历史记载。'],
+  ['l16', '赤壁之战前夕，刘备是在哪两座城池之间退守后派诸葛亮联络孙权的？', '从樊城退往夏口', '从成都退往建业', '教材P93：曹军大兵压境后，刘备从樊城退往夏口，派诸葛亮联孙抗曹。'],
+  ['l16', '诸葛亮在《三国志·诸葛亮传》中分析孙刘胜曹的关键：“北方之人，不习水战”，并指出荆州归附曹操者？', '“逼兵势耳，非心服也”', '“粮草充足，众志成城”', '教材P95“材料研读”：诸葛亮精准点破曹军两大弱点，促成孙刘联合。'],
+  ['l16', '曹操“挟天子以令诸侯”，把汉献帝从洛阳接到了哪里？', '许（今河南许昌东）', '邺城（今河北邯郸）', '教材P92注释①：许，在今河南许昌东，221年改名许昌。'],
+
+  // ── 第17课 西晋的短暂统一和北方各族的内迁（15题 · 严格依据2024秋版教材P98-101） ──
+  ['l17', '三国时期，“魏灭蜀”“西晋建”“西晋灭吴”三个年份依次是？', '263年、266年、280年', '266年、263年、280年', '教材P98：263年魏灭蜀，266年司马炎代魏建西晋（都洛阳），280年西晋灭吴统一全国。'],
+  ['l17', '“司马昭之心，路人所知也”出自哪位曹魏小皇帝？他最终结局如何？', '曹髦；率侍卫讨伐时被司马昭拦截杀死', '汉献帝；被迫禅位于曹丕', '教材P98“相关史事”：曹髦不甘做傀儡，讨伐司马昭消息走漏被杀。'],
+  ['l17', '西晋灭吴战役中，在长江上游建造“可载2000多人大船”顺流而下兵临建业的大将是？', '王濬', '周瑜', '教材P101“知识拓展”：王濬造大船破吴军江中障碍，兵临建业，吴亡。'],
+  ['l17', '西晋人鲁褒作《钱神论》讽刺“凡今之人，惟钱而已”，反映出西晋什么社会风气？', '世家大族唯利是图、豪华奢侈、追求享乐', '商业极其繁荣、重商主义兴盛', '教材P99“材料研读”：世家大族用斗富炫耀财富（如石崇与王恺斗富），风气腐败。'],
+  ['l17', '八王之乱进入尾声之际，成都和今山西西部分别出现了哪两个割据政权与西晋并立？', '成汉和汉', '前秦和北魏', '教材P100：成都出现成汉，山西西部出现汉，这是西晋统一王朝分裂的开始。'],
+  ['l17', '教材P100记载，东汉、魏、晋时期，原来分布在“西北”和“漠北”的各族内迁方向分别是？', '氐、羌由西向东迁关中；匈奴、羯由北向南迁汾河流域', '氐、羌迁至辽河流域；鲜卑全迁至岭南地区', '教材P100：鲜卑一部迁辽河流域南部，另一部迁河套、河西走廊及河湟一带。'],
+  ['l17', '西晋时，关中地区人口有100多万，其中内迁各族人口大约占了多少？', '一半', '十分之一', '教材P100：关中100多万人口中内迁各族占一半；汾河流域匈奴多达数万户。'],
+  ['l17', '西晋朝廷对内迁各族采取的政策是引发他们起兵反晋的直接诱因，具体表现为？', '收取重税、征兵派役、甚至掠卖各族民众为奴婢', '迁都洛阳、推行汉化改革、鼓励通婚', '教材P100：残酷压迫激起各族反抗，316年内迁匈奴人攻陷西晋都城灭西晋。'],
+  ['l17', '教材P98导语展示的西晋朝廷给鲜卑首领封爵的印信刻着什么文字？', '“晋鲜卑归义侯”', '“汉委奴国王”', '教材P98图片：“晋鲜卑归义侯”印是西晋册封内迁鲜卑首领的实物见证。'],
+  ['l17', '下列哪一项是西晋“八王之乱”造成的两大直接后果？', '我国古代第一次大规模人口迁徙；成为西晋由盛而衰转折点', '直接导致西晋灭亡；促成三国鼎立形成', '教材P99：八王之乱历时十几年，严重削弱西晋国力；316年匈奴灭晋才是灭亡。'],
+  ['l17', '教材P100注释①解释的“河湟”地区位于今天的哪一省份？', '青海黄河与湟水流域', '河南洛阳与黄淮流域', '教材P100注释①：河湟指今青海黄河与湟水流域。'],
+  ['l17', '石崇与国舅王恺斗富，王恺用40里紫丝绸做步障，石崇用什么做50里步障？', '织锦', '白蜡', '教材P99“相关史事”：王恺麦糖洗锅，石崇白蜡当柴；王恺40里紫丝步障，石崇50里织锦步障。'],
+  ['l17', '西晋灭亡前，匈奴铁弗部自称是大禹的后代，这反映出内迁各族？', '主动认同中原地区的历史和文化', '完全拒绝融入中原农耕社会', '教材P101课后活动2：体现华夏认同意识的深化与民族交融。'],
+  ['l17', '西晋灭亡的年份和灭亡它的政权民族分别是？', '316年，匈奴人', '317年，鲜卑人', '教材P100：316年内迁的匈奴人攻陷西晋都城；317年东晋建立。'],
+  ['l17', '甘肃嘉峪关魏晋墓砖画《牧马图》生动反映出当时北方各族的什么生活方式？', '放养马、牛、羊，逐水草而居的游牧生活', '定居农耕，实行麦稻兼作和双季稻', '教材P100：北方草原民族以游牧为生，随季节迁徙。'],
+
+  // ── 第18课 东晋南朝政治和江南地区开发（15题 · 严格依据2024秋版教材P102-106） ──
+  ['l18', '南京六朝博物馆大厅条幅展示的“六朝”，是指建都于南京的哪六个朝代？', '东吴、东晋、宋、齐、梁、陈', '西晋、东晋、宋、齐、梁、陈', '教材P102导语图片：西晋都洛阳，不在六朝之列；六朝为东吴、东晋、宋、齐、梁、陈。'],
+  ['l18', '司马睿建立东晋时，“政治上依靠谁，军事上依靠谁”？', '政治依靠王导，军事依靠王导堂兄王敦', '政治依靠祖逖，军事依靠王导', '教材P102：时人称“王与马，共天下”，王导死后又换庾氏、谢氏、桓氏等门阀政治。'],
+  ['l18', '王导死后，相继与司马氏“共天下”形成门阀政治的世家大族包括？', '庾氏、谢氏、桓氏', '周氏、吕氏、曹氏', '教材P102“相关史事”：世家大族与皇帝共天下的政治格局被称为“门阀政治”。'],
+  ['l18', '南朝四个朝代中，建国时两位皇帝轻徭薄赋使“江南民殷国富”的是？', '宋武帝、宋文帝（刘宋）', '梁武帝萧衍（前期）', '教材P104：宋是南朝疆域最广朝代，宋武帝、宋文帝在位30余年江南民殷国富。'],
+  ['l18', '南朝“梁武帝”的名字是什么？他在统治后期因何导致建康失守、南朝处于劣势？', '萧衍；放纵皇室和官僚盘剥百姓引发大规模叛乱', '刘裕；对外北伐失败被北魏攻陷建康', '教材P104：南齐末年萧衍夺位为梁武帝，后期政治败坏叛乱难平，建康失守。'],
+  ['l18', '东晋后期，长江中下游地区布满南迁流民，尤以今天的哪一省份一带为多？', '江苏一带', '四川一带', '教材P104：尤以今江苏一带为多，一部分继续南下进入浙江、福建和广东等地。'],
+  ['l18', '东晋南朝时期，水稻生产技术出现的“重大进步”具体指？', '由直接播种变成育秧移栽', '由石器翻土变成牛转翻车', '教材P104-105：育秧移栽是水稻生产的重大进步，还普遍实行麦稻兼作，五岭以南种双季稻。'],
+  ['l18', '东晋南朝冶炼技术进步的突出表现是推广了什么方法，从而制造出优质钢材？', '灌钢法（生铁料和熟铁料同时冶炼、反复锻打）', '水排鼓风法（利用水力鼓风冶铁）', '教材P105“相关史事”：水排是东汉发明；灌钢法是东晋南朝冶炼技术突出表现。'],
+  ['l18', '教材P105“五岭以南地区”当时种植的特色高产水稻制度是？', '双季稻', '麦稻兼作', '教材P105：普遍实行麦稻兼作，五岭以南地区还种植了双季稻，粮食产量大幅提高。'],
+  ['l18', '教材P105展示的梁朝吴筠《咏宝剑诗》“照人如照水，切玉如切泥”体现了哪一行业的水平？', '冶铸/冶炼行业（灌钢法造宝剑）', '制瓷行业（青瓷莲花尊）', '教材P105“材料研读”：该诗呼应“相关史事”中的灌钢法冶炼技术。'],
+  ['l18', '东晋南朝时期，南方不仅农业进步，手工业发展领域还包括？', '缫丝、织布、制瓷、冶铸、造船、造纸、制盐', '仅有制瓷业一枝独秀，其余手工业停滞', '教材P105：农、手工业全面发展，促进建康商业繁荣。'],
+  ['l18', '对比《史记》与《宋书》对江南的记载，反映出江南经济发生了怎样的巨变？', '由地广人稀、“火耕而水耨”变为“地广野丰，覆衣天下”', '由富裕繁荣变得荒凉贫瘠', '教材P106课后活动1：生动呈现从西汉到南朝江南地区的巨大开发成就。'],
+  ['l18', '东晋诗人谢灵运《山居赋》提到南方也种植原本北方的麻、粟、豆、梨、枣，这说明？', '北方移民南迁促进了北方农作物品种在南方推广', '江南气候突然变得与北方塞外完全一样', '教材P106课后活动2：直接印证北人南迁推动农业技术与作物传播。'],
+  ['l18', '教材P106“知识拓展”显示，东晋和南朝海外贸易交往远达哪些地区？', '东晋与大秦、波斯、中南半岛；南朝增至日本、朝鲜、天竺及欧非', '仅限于与朝鲜半岛和日本进行零星往来', '教材P106：海上交通与海外贸易远超前代，为后世打下基础。'],
+  ['l18', '祖逖渡江北伐时“中流击楫”发下誓言：“我如不扫清中原，誓不复返！”他最终未能恢复中原的原因是？', '东晋朝廷对北伐将领心存疑虑多方掣肘，以及统治者偏安软弱', '祖逖本人临阵投降了北方前秦军队', '教材P103：东晋内耗严重导致北伐不利，祖逖忧愤而死。'],
+
+  // ── 第19课 北朝政治和北方民族大交融（15题 · 严格依据2024秋版教材P107-112） ──
+  ['l19', '教材P107导语介绍的“嘎仙洞遗址”位于内蒙古大兴安岭北段，是哪一民族的发源地？', '鲜卑拓跋部（后来建立北魏）', '氐人苻氏（后来建立前秦）', '教材P107导语：鲜卑拓跋部从嘎仙洞走出，建立北魏，于439年统一北方。'],
+  ['l19', '前秦皇帝苻坚重用哪位汉人辅政，使前秦迅速兵强国富并一度统一北方？', '王猛', '崔浩', '教材P107“相关史事”：王猛外修兵革、内崇儒学，且生前反对伐晋，但苻坚未听从。'],
+  ['l19', '383年淝水之战中，前秦出动的总兵力、抵达淝水前线兵力与东晋迎战兵力分别是？', '总90万、前线30万；东晋8万', '总30万、前线8万；东晋5万', '教材P108：前秦战线过长、力量分散，抵达淝水前线仅30万；东晋8万迎战以少胜多。'],
+  ['l19', '“草木皆兵”典故中，苻坚登上哪座城楼远望哪座山上的草木误以为是晋兵？', '登上寿阳城楼，远望八公山', '登上建康城楼，远望洛涧山', '教材P108：寿阳与八公山均在今安徽寿县。'],
+  ['l19', '北魏孝文帝即位时年仅几岁？由谁临朝听政并率先建立一系列推动汉化的制度？', '5岁；祖母冯太后', '16岁；母亲皇太后', '教材P109“相关史事”：冯太后临朝听政进行改革，孝文帝受其影响极大。'],
+  ['l19', '494年，北魏孝文帝迁都洛阳，同时把包括鲜卑在内的北方各族大约多少人迁到中原？', '百余万人', '十余万人', '教材P109：孝文帝力排众议迁都洛阳，把北方各族百余万人迁至中原。'],
+  ['l19', '教材P112“鲜卑姓改为汉姓”表中，哪一组改姓配对完全正确？', '拓跋→元、独孤→刘、步六孤→陆、贺兰→贺', '拓跋→元、独孤→陆、步六孤→刘、贺兰→贺', '教材P112表格：拓跋→元、拔拔→长孙、达奚→奚、丘穆陵→穆、步六孤→陆、贺兰→贺、独孤→刘、勿忸于→于。'],
+  ['l19', '北魏后期，为抵御北方哪个游牧民族南下而在边境设立了“六个军镇”？后来引发了什么？', '柔然；六镇兵变导致北魏分裂', '匈奴；八王之乱导致西晋灭亡', '教材P109：设六个军镇抵御柔然，后期军镇地位降低引发六镇兵变，北魏分裂为东魏、西魏。'],
+  ['l19', '北魏分裂后的准确政权更替路线是？', '北魏→东魏→北齐；北魏→西魏→北周（577年北周灭北齐）', '北魏→西魏→北齐；北魏→东魏→北周（577年北齐灭北周）', '教材P110示意图：北周虽人力物力不及北齐，但推行改革促交融而变强，577年灭北齐。'],
+  ['l19', '教材P111《北齐校书图》中流行到内地、原属北方民族的坐具是什么？', '胡床', '胡琴', '教材P111课后活动1：胡床是北方民族坐具，魏晋南北朝在内陆流行。'],
+  ['l19', '甘肃嘉峪关魏晋墓砖画《采桑图》中，有学者认为左侧正在采桑的女子是什么人？', '龟兹人', '大秦人', '教材P110图片说明：左侧女子采桑、右侧孩童护桑，反映各族学习农业生产技艺的交融。'],
+  ['l19', '北魏孝文帝改革中，规定官员在朝廷上“必须使用汉语、禁用鲜卑语”，这使汉语在北方成为？', '北方主要的通用语言', '只有皇帝才能使用的语言', '教材P111：西晋时内迁各族大多使用汉语，孝文帝改革后汉语成为北方主要通用语言。'],
+  ['l19', '十六国和北朝时期，各族在“政治统治”上的交融表现为？', '大多与汉族士人合作，沿袭中原地区原有的统治方式', '彻底废除一切中原官制改行部落议事', '教材P110：统治者沿袭中原原有统治方式，促进民族隔阂消解。'],
+  ['l19', '教材P112“知识拓展”描述的北魏洛阳市场非常繁荣，全城10多万户居民中国内外商人有多少？', '上万人', '百余人', '教材P112：城西大市开闭以击鼓为号，设有专门管理贸易和税收的官吏。'],
+  ['l19', '教材P111“材料研读”引《魏书·序纪》“昔黄帝有子二十五人……国有大鲜卑山”，这说明鲜卑统治者？', '认同中原华夏文化，自称黄帝后裔以增强正统性', '刻意强调鲜卑与中原文化完全无关', '教材P111：反映北魏主动融入中华民族认同。'],
+
+  // ── 第20课 三国两晋南北朝时期的科技与文化（15题 · 严格依据2024秋版教材P113-118） ──
+  ['l20', '教材P113导语展示的“北魏星象图”，绘于贵族墓室顶部，直径约多少米、有多少颗星？', '直径约7米，300余颗星', '直径约2米，100余颗星', '教材P113导语：用连线标明星座，是已知我国年代较早、较详细的星图。'],
+  ['l20', '北朝贾思勰撰写《齐民要术》时，除整理古书和实践外，还从哪里汲取农业经验？', '民间歌谣谚语', '朝廷军事兵书', '教材P113：“顺天时，量地利，则用力少而成功多”，汲取民间歌谣谚语并经实践证明。'],
+  ['l20', '在祖冲之之前，三国时期哪位数学家最早提出圆周率计算方法并求得3.1416？', '曹魏数学家刘徽', '东汉数学家张衡', '教材P114：祖冲之运用刘徽的方法，将圆周率精确到小数点后第七位（3.1415926—3.1415927之间）。'],
+  ['l20', '祖冲之编撰的数学名著《缀术》在哪个朝代被规定为算学主要课本，并传到日本、朝鲜？', '唐朝', '西晋', '教材P114注释①：收集了祖冲之与其子合著的数学成果，唐朝考试多从中出题。'],
+  ['l20', '祖冲之精细推算的一年时间，与现代天文学测算结果相比相差不到多少秒？', '不到50秒', '不到50分钟', '教材P114：创制当时最先进的历法《大明历》，测算一年误差不到50秒。'],
+  ['l20', '祖冲之利用我国古代什么计算工具完成了海量的圆周率计算？', '算筹（纵式与横式小棒）', '九九表简牍', '教材P114“相关史事”：算筹用竹、木制成，纵式表个百万等位，横式表十千十万等位，遇“0”空位。'],
+  ['l20', '曹魏时期的两位著名书法家（尤以楷书闻名，西晋专门设“书博士”教其书体）是谁？', '锺繇和胡昭', '王羲之和顾恺之', '教材P115：锺繇（楷书《宣示表》）和胡昭是曹魏书法名家；西晋设书博士教锺、胡书体。'],
+  ['l20', '王羲之《兰亭集序》中有20个什么字，结构神韵各不相同？', '“之”字', '“道”字', '教材P115“人物扫描”：王羲之（琅邪临沂人）在《兰亭集序》中20个“之”字无一雷同。'],
+  ['l20', '教材P116对“北魏碑刻书体”（如《张猛龙碑》）的艺术风格评价是？', '苍劲厚重、粗犷雄浑', '飘若浮云、娇柔细腻', '教材P116：北魏统治者崇尚中原文化，流传下来的碑刻书体苍劲厚重、粗犷雄浑。'],
+  ['l20', '随着哪一种文学体裁在三国两晋南北朝时期的增多，我国古代“山水画”开始兴起？', '山水诗', '田园词', '教材P116：“同时，随着山水诗的增多，山水画开始兴起。”'],
+  ['l20', '反对崇佛加重百姓负担、撰写《神灭论》系统阐述无神论思想的南朝思想家是？', '范缜', '王充', '教材P117“相关史事”：范缜将精神和肉体比喻为“锋利”和“快刃”，人死精神不存。'],
+  ['l20', '教材P117展示的山西大同云冈石窟和河南洛阳龙门石窟的代表性造像分别是？', '云冈石窟第20窟造像；龙门石窟宾阳中洞造像', '云冈石窟宾阳中洞；龙门石窟第20窟', '教材P117图片：两处石窟继承秦汉雕塑传统并吸收外来佛教造型艺术特点。'],
+  ['l20', '北魏杰出地理学家、文学家郦道元所著《水经注》全书共多少卷、多少万字、记载多少条河流？', '40卷，30多万字，1252条河流', '12卷，10万字，500条河流', '教材P118“知识拓展”：《水经注》既是综合性地理著作，也是一部优美的山水散文集。'],
+  ['l20', '我国在1955年发行的《中国古代科学家（第一组）》邮票中，列入了本课哪位科学家？', '祖冲之', '贾思勰', '教材P118课后活动2：展示的是1955年祖冲之纪念邮票。'],
+  ['l20', '三国两晋南北朝时期的诗歌与民歌风格特征，准确配对的是？', '曹操父子刚健雄劲，陶渊明清新自然，北朝民歌慷慨豪迈，南朝民歌细腻婉转', '曹操父子清新自然，陶渊明刚健雄劲，北朝民歌细腻婉转，南朝民歌慷慨豪迈', '教材P117：准确把握这一时期四大文学风格差异。']
+];
+
+// ══════════════════════════════════════════════════
+// 音效引擎（纯 Web Audio API，零外部文件依赖）
+// ══════════════════════════════════════════════════
+class SoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+  tone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+  lock()    { this.tone(520, 0.09, 'triangle', 0.12); }
+  tick(urg) { this.tone(urg ? 880 : 620, 0.05, 'square', urg ? 0.05 : 0.025); }
+  correct() {
+    this.tone(523.25, 0.12, 'triangle', 0.14, 0);
+    this.tone(659.25, 0.12, 'triangle', 0.14, 0.08);
+    this.tone(783.99, 0.22, 'triangle', 0.16, 0.16);
+  }
+  wrong() {
+    this.tone(240, 0.16, 'sawtooth', 0.08, 0);
+    this.tone(190, 0.22, 'sawtooth', 0.08, 0.1);
+  }
+  victory() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      this.tone(f, i === 3 ? 0.45 : 0.14, 'triangle', 0.15, i * 0.1);
+    });
+  }
+}
+const sfx = new SoundEngine();
+
+// ══════════════════════════════════════════════════
+// 游戏状态
+// ══════════════════════════════════════════════════
+const QUESTION_LIMIT = 10;
+const ROUND_SECONDS = 15;
+const RING_CIRCUMFERENCE = 2 * Math.PI * 27; // ≈ 169.65
+
+const state = {
+  screen: 'lobby', // lobby | game | result
+  bankMode: 'all', // all | unit | lesson
+  selectedBankId: 'all',
+  selectedBankLabel: '全册综合（第1—20课）',
+
+  questions: [],
+  qIndex: 0,
+  phase: 'idle', // idle | answering | revealed | over
+  timeLeft: ROUND_SECONDS,
+  timerId: null,
+  autoNextId: null,
+  lastWholeSec: ROUND_SECONDS,
+  questionStartAt: 0,
+
+  players: {
+    p1: { score: 0, correct: 0, streak: 0, maxStreak: 0, choice: null, timeUsed: null, times: [] },
+    p2: { score: 0, correct: 0, streak: 0, maxStreak: 0, choice: null, timeUsed: null, times: [] }
+  },
+  history: [],
+  reviewOpen: true
+};
+
+// ══════════════════════════════════════════════════
+// 工具函数
+// ══════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getPool(bankId) {
+  if (bankId === 'all') return RAW_QUESTIONS;
+  if (bankId.startsWith('u')) {
+    const unit = UNITS.find(u => u.id === bankId);
+    if (!unit) return RAW_QUESTIONS;
+    return RAW_QUESTIONS.filter(q => unit.lessons.includes(q[0]));
+  }
+  return RAW_QUESTIONS.filter(q => q[0] === bankId);
+}
+
+function buildRoundQuestions(bankId) {
+  const pool = shuffle(getPool(bankId)).slice(0, QUESTION_LIMIT);
+  return pool.map(([lessonId, text, rightText, wrongText, explain]) => {
+    const flip = Math.random() < 0.5;
+    return {
+      lessonId,
+      lessonLabel: `${LESSONS[lessonId].num} · ${LESSONS[lessonId].title}`,
+      text,
+      options: flip ? [wrongText, rightText] : [rightText, wrongText],
+      answerIdx: flip ? 1 : 0,
+      explain
+    };
+  });
+}
+
+function clearTimers() {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+  if (state.autoNextId) { clearTimeout(state.autoNextId); state.autoNextId = null; }
+}
+
+function showScreen(name) {
+  state.screen = name;
+  $('lobby-screen').classList.toggle('hidden', name !== 'lobby');
+  $('game-screen').classList.toggle('hidden', name !== 'game');
+  $('result-screen').classList.toggle('hidden', name !== 'result');
+}
+
+function updateSoundButtons() {
+  $('sound-toggle-lobby').textContent = sfx.enabled ? '🔊 音效开' : '🔇 音效关';
+  $('sound-toggle-game').textContent = sfx.enabled ? '🔊' : '🔇';
+}
+
+// ══════════════════════════════════════════════════
+// 大厅渲染与交互
+// ══════════════════════════════════════════════════
+function renderBankArea() {
+  const container = $('bank-area');
+  if (state.bankMode === 'all') {
+    const isSel = state.selectedBankId === 'all';
+    container.innerHTML = `
+      <div class="all-card ${isSel ? 'selected' : ''}" data-bank="all" data-label="全册综合（第1—20课）">
+        <div>
+          <h3>全册综合题库（2024新版）</h3>
+          <p>覆盖从远古人类活动到三国两晋南北朝科技文化的全部 4 个单元、20 个课时，每局随机抽取 10 道题进行双人对战。</p>
+          <div class="pill-row">
+            <span class="pill">共 4 个单元</span>
+            <span class="pill">共 20 课时</span>
+            <span class="pill">题库总计 ${RAW_QUESTIONS.length} 题（随机抽 10 题）</span>
+            <span class="pill">2024秋版电子课本原文基准 · 易错辨析版</span>
+          </div>
+        </div>
+        <div style="font-size:44px;">📜</div>
+      </div>
+    `;
+    const card = container.querySelector('.all-card');
+    card.addEventListener('click', () => {
+      state.selectedBankId = 'all';
+      state.selectedBankLabel = '全册综合（第1—20课）';
+      updateSelectedSummary();
+      renderBankArea();
+    });
+  } else if (state.bankMode === 'unit') {
+    container.innerHTML = `<div class="unit-grid">${UNITS.map(u => {
+      const cnt = getPool(u.id).length;
+      const first = LESSONS[u.lessons[0]].num;
+      const last = LESSONS[u.lessons[u.lessons.length - 1]].num;
+      const sel = state.selectedBankId === u.id ? 'selected' : '';
+      return `
+        <button class="unit-card ${sel}" type="button" data-bank="${u.id}" data-label="${u.code} · ${u.name}">
+          <span class="unit-tag">${u.code}</span>
+          <span class="unit-name">${u.name}</span>
+          <span class="unit-meta">${first}—${last} · 共 ${cnt} 题（随机抽 10 题）</span>
+        </button>
+      `;
+    }).join('')}</div>`;
+    container.querySelectorAll('.unit-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedBankId = btn.dataset.bank;
+        state.selectedBankLabel = btn.dataset.label;
+        updateSelectedSummary();
+        renderBankArea();
+      });
+    });
+  } else {
+    container.innerHTML = UNITS.map(u => `
+      <div class="lesson-group">
+        <div class="lesson-group-title">${u.code}：${u.name}</div>
+        <div class="lesson-grid">
+          ${u.lessons.map(lid => {
+            const l = LESSONS[lid];
+            const cnt = getPool(lid).length;
+            const sel = state.selectedBankId === lid ? 'selected' : '';
+            return `
+              <button class="lesson-btn ${sel}" type="button" data-bank="${lid}" data-label="${l.num} · ${l.title}">
+                <span class="lesson-num">${l.num}</span>
+                <span class="lesson-title">${l.title}</span>
+                <span class="lesson-count">题库 ${cnt} 题 · 随机抽 10 题</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+    container.querySelectorAll('.lesson-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedBankId = btn.dataset.bank;
+        state.selectedBankLabel = btn.dataset.label;
+        updateSelectedSummary();
+        renderBankArea();
+      });
+    });
+  }
+}
+
+function updateSelectedSummary() {
+  const cnt = getPool(state.selectedBankId).length;
+  $('selected-summary').innerHTML =
+    `当前已选：<strong>${state.selectedBankLabel}</strong>（题库 ${cnt} 题 · 随机抽取 10 题）`;
+}
+
+// ══════════════════════════════════════════════════
+// 对战逻辑
+// ══════════════════════════════════════════════════
+function startGame() {
+  sfx.init();
+  clearTimers();
+  state.questions = buildRoundQuestions(state.selectedBankId);
+  state.qIndex = 0;
+  state.history = [];
+  ['p1', 'p2'].forEach(pid => {
+    state.players[pid] = { score: 0, correct: 0, streak: 0, maxStreak: 0, choice: null, timeUsed: null, times: [] };
+  });
+  $('current-bank-label').textContent = state.selectedBankLabel;
+  showScreen('game');
+  loadQuestion();
+}
+
+function renderDots() {
+  $('round-dots').innerHTML = state.questions.map((_, idx) => {
+    if (idx < state.qIndex) return '<span class="dot done"></span>';
+    if (idx === state.qIndex) return '<span class="dot current"></span>';
+    return '<span class="dot"></span>';
+  }).join('');
+}
+
+function updatePlayerHUD() {
+  ['p1', 'p2'].forEach(pid => {
+    const p = state.players[pid];
+    $(`${pid}-score`).textContent = p.score;
+    $(`${pid}-correct-cnt`).textContent = `答对 ${p.correct}`;
+    const st = $(`${pid}-streak`);
+    if (p.streak >= 2) {
+      st.textContent = `连胜 ${p.streak}`;
+      st.classList.remove('hidden');
+    } else {
+      st.classList.add('hidden');
+    }
+  });
+}
+
+function updateTimerUI() {
+  const secDisplay = Math.max(0, Math.ceil(state.timeLeft));
+  $('timer-num').textContent = secDisplay;
+  const ratio = Math.max(0, Math.min(1, state.timeLeft / ROUND_SECONDS));
+  const offset = RING_CIRCUMFERENCE * (1 - ratio);
+  const ring = $('timer-ring');
+  ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+  const urgent = state.phase === 'answering' && state.timeLeft <= 5;
+  ring.setAttribute('stroke', urgent ? '#c62828' : '#c89128');
+  $('timer-circle').classList.toggle('urgent', urgent);
+}
+
+function resetPadStyles(pid) {
+  [0, 1].forEach(c => {
+    const btn = $(`${pid}-btn-${c === 0 ? 'a' : 'b'}`);
+    btn.classList.remove('picked', 'reveal-ok', 'reveal-bad', 'dimmed');
+    btn.disabled = false;
+  });
+}
+
+function loadQuestion() {
+  clearTimers();
+  const q = state.questions[state.qIndex];
+  state.phase = 'answering';
+  state.timeLeft = ROUND_SECONDS;
+  state.lastWholeSec = ROUND_SECONDS;
+  state.questionStartAt = performance.now();
+
+  $('progress-pill').textContent = `第 ${state.qIndex + 1} / ${QUESTION_LIMIT} 题`;
+  $('q-lesson-chip').textContent = q.lessonLabel;
+  $('q-text').textContent = q.text;
+  $('opt-text-0').textContent = q.options[0];
+  $('opt-text-1').textContent = q.options[1];
+  ['p1', 'p2'].forEach(pid => {
+    $(`${pid}-q-text`).textContent = q.text;
+    $(`${pid}-opt-0`).textContent = q.options[0];
+    $(`${pid}-opt-1`).textContent = q.options[1];
+  });
+  $('markers-0').innerHTML = '';
+  $('markers-1').innerHTML = '';
+
+  [0, 1].forEach(i => {
+    $('opt-card-' + i).classList.remove('reveal-correct', 'reveal-wrong');
+  });
+
+  ['p1', 'p2'].forEach(pid => {
+    state.players[pid].choice = null;
+    state.players[pid].timeUsed = null;
+    const status = $(`${pid}-status`);
+    status.textContent = '等待作答';
+    status.className = 'player-status';
+    resetPadStyles(pid);
+  });
+
+  $('explain-bar').className = 'explain-bar';
+  $('explain-text').textContent = '双方作答完毕或倒计时结束即刻揭晓答案与解析';
+  $('next-btn').classList.add('hidden');
+
+  renderDots();
+  updatePlayerHUD();
+  updateTimerUI();
+
+  state.timerId = setInterval(() => {
+    const elapsed = (performance.now() - state.questionStartAt) / 1000;
+    state.timeLeft = Math.max(0, ROUND_SECONDS - elapsed);
+    const whole = Math.ceil(state.timeLeft);
+    if (whole < state.lastWholeSec && whole > 0 && whole <= 5) {
+      sfx.tick(whole <= 3);
+    }
+    state.lastWholeSec = whole;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      revealAnswer();
+    }
+  }, 80);
+}
+
+function submitAnswer(pid, choiceIdx) {
+  if (state.screen !== 'game' || state.phase !== 'answering') return;
+  const p = state.players[pid];
+  if (p.choice !== null) return; // 已锁定
+
+  p.choice = choiceIdx;
+  p.timeUsed = Math.min(ROUND_SECONDS, (performance.now() - state.questionStartAt) / 1000);
+  sfx.lock();
+
+  // 更新按钮外观（不提前剧透对错）
+  const chosenBtn = $(`${pid}-btn-${choiceIdx === 0 ? 'a' : 'b'}`);
+  const otherBtn = $(`${pid}-btn-${choiceIdx === 0 ? 'b' : 'a'}`);
+  chosenBtn.classList.add('picked');
+  otherBtn.classList.add('dimmed');
+  chosenBtn.disabled = true;
+  otherBtn.disabled = true;
+
+  const status = $(`${pid}-status`);
+  status.textContent = '已锁定答案 ✓';
+  status.className = 'player-status locked';
+
+  // 若双方都已作答，立即揭晓
+  if (state.players.p1.choice !== null && state.players.p2.choice !== null) {
+    revealAnswer();
+  }
+}
+
+function revealAnswer() {
+  if (state.phase !== 'answering') return;
+  clearTimers();
+  state.phase = 'revealed';
+  $('timer-circle').classList.remove('urgent');
+
+  const q = state.questions[state.qIndex];
+  const ans = q.answerIdx;
+
+  // 高亮中间选项卡片
+  [0, 1].forEach(i => {
+    const card = $('opt-card-' + i);
+    if (i === ans) card.classList.add('reveal-correct');
+    else card.classList.add('reveal-wrong');
+  });
+
+  // 计算双方分值：先答对 15 分，后答对 10 分，答错或超时 0 分
+  const p1Ok = state.players.p1.choice === ans;
+  const p2Ok = state.players.p2.choice === ans;
+  const gainedMap = { p1: 0, p2: 0 };
+  const labelMap = { p1: '', p2: '' };
+
+  if (p1Ok && p2Ok) {
+    const t1 = state.players.p1.timeUsed ?? ROUND_SECONDS;
+    const t2 = state.players.p2.timeUsed ?? ROUND_SECONDS;
+    if (t1 < t2) {
+      gainedMap.p1 = 15; labelMap.p1 = '先答对！';
+      gainedMap.p2 = 10; labelMap.p2 = '后答对！';
+    } else if (t2 < t1) {
+      gainedMap.p2 = 15; labelMap.p2 = '先答对！';
+      gainedMap.p1 = 10; labelMap.p1 = '后答对！';
+    } else {
+      gainedMap.p1 = 15; labelMap.p1 = '同时答对！';
+      gainedMap.p2 = 15; labelMap.p2 = '同时答对！';
+    }
+  } else if (p1Ok) {
+    gainedMap.p1 = 15; labelMap.p1 = '先答对！';
+  } else if (p2Ok) {
+    gainedMap.p2 = 15; labelMap.p2 = '先答对！';
+  }
+
+  // 结算双方得分并更新状态
+  const anyCorrect = p1Ok || p2Ok;
+  ['p1', 'p2'].forEach(pid => {
+    const p = state.players[pid];
+    const label = pid === 'p1' ? '红' : '蓝';
+    if (p.choice !== null) {
+      $('markers-' + p.choice).insertAdjacentHTML('beforeend', `<span class="mini-tag ${pid}">${label}</span>`);
+    }
+
+    const btnA = $(`${pid}-btn-a`);
+    const btnB = $(`${pid}-btn-b`);
+    btnA.disabled = true;
+    btnB.disabled = true;
+
+    const status = $(`${pid}-status`);
+    if (p.choice === ans) {
+      const gained = gainedMap[pid];
+      p.score += gained;
+      p.correct += 1;
+      p.streak += 1;
+      if (p.streak > p.maxStreak) p.maxStreak = p.streak;
+      p.times.push(p.timeUsed);
+      status.textContent = `${labelMap[pid]}+${gained} 分（${p.timeUsed.toFixed(1)}s）`;
+      status.className = 'player-status correct';
+      $(`${pid}-btn-${p.choice === 0 ? 'a' : 'b'}`).classList.add('reveal-ok');
+    } else if (p.choice === null) {
+      p.streak = 0;
+      status.textContent = '超时未作答（+0分）';
+      status.className = 'player-status wrong';
+      $(`${pid}-btn-${ans === 0 ? 'a' : 'b'}`).classList.add('reveal-ok');
+    } else {
+      p.streak = 0;
+      p.times.push(p.timeUsed);
+      status.textContent = '答错了（+0分）';
+      status.className = 'player-status wrong';
+      $(`${pid}-btn-${p.choice === 0 ? 'a' : 'b'}`).classList.add('reveal-bad');
+      $(`${pid}-btn-${ans === 0 ? 'a' : 'b'}`).classList.add('reveal-ok');
+    }
+  });
+
+  if (anyCorrect) sfx.correct(); else sfx.wrong();
+
+  state.history.push({
+    q,
+    p1Choice: state.players.p1.choice,
+    p2Choice: state.players.p2.choice,
+    p1Gain: gainedMap.p1,
+    p2Gain: gainedMap.p2
+  });
+
+  updatePlayerHUD();
+
+  const ansLetter = ans === 0 ? 'A' : 'B';
+  $('explain-bar').className = 'explain-bar revealed';
+  $('explain-text').innerHTML = `<strong>正确答案：${ansLetter}. ${q.options[ans]}</strong>　${q.explain}`;
+  const nextBtn = $('next-btn');
+  nextBtn.textContent = state.qIndex + 1 >= QUESTION_LIMIT ? '查看结果 →' : '下一题 →';
+  nextBtn.classList.remove('hidden');
+
+  // 2.6 秒后自动切题（也可手动点击立即跳过）
+  state.autoNextId = setTimeout(goNext, 2600);
+}
+
+function goNext() {
+  clearTimers();
+  if (state.qIndex + 1 >= QUESTION_LIMIT) {
+    finishGame();
+  } else {
+    state.qIndex += 1;
+    loadQuestion();
+  }
+}
+
+function avgTime(arr) {
+  if (!arr.length) return '--';
+  return (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) + 's';
+}
+
+function finishGame() {
+  clearTimers();
+  state.phase = 'over';
+  sfx.victory();
+
+  const p1 = state.players.p1;
+  const p2 = state.players.p2;
+  const banner = $('winner-banner');
+  banner.className = 'winner-banner';
+
+  if (p1.score > p2.score) {
+    banner.classList.add('p1-win');
+    $('winner-crown').textContent = '🏆';
+    $('winner-title').textContent = '红方（玩家一）获胜！';
+  } else if (p2.score > p1.score) {
+    banner.classList.add('p2-win');
+    $('winner-crown').textContent = '🏆';
+    $('winner-title').textContent = '蓝方（玩家二）获胜！';
+  } else {
+    $('winner-crown').textContent = '🤝';
+    $('winner-title').textContent = '势均力敌 · 双方平局！';
+  }
+  $('winner-sub').textContent = `本局题库：${state.selectedBankLabel} · 共 ${QUESTION_LIMIT} 题`;
+
+  $('res-p1-score').textContent = p1.score;
+  $('res-p1-correct').textContent = `${p1.correct}/${QUESTION_LIMIT}`;
+  $('res-p1-streak').textContent = p1.maxStreak;
+  $('res-p1-time').textContent = avgTime(p1.times);
+
+  $('res-p2-score').textContent = p2.score;
+  $('res-p2-correct').textContent = `${p2.correct}/${QUESTION_LIMIT}`;
+  $('res-p2-streak').textContent = p2.maxStreak;
+  $('res-p2-time').textContent = avgTime(p2.times);
+
+  // 渲染复盘列表
+  $('review-list').innerHTML = state.history.map((item, idx) => {
+    const q = item.q;
+    const ansL = q.answerIdx === 0 ? 'A' : 'B';
+    const fmt = (c, gain) => {
+      if (c === null) return '<span class="tag-bad">超时 (+0分)</span>';
+      const letter = c === 0 ? 'A' : 'B';
+      return c === q.answerIdx
+        ? `<span class="tag-ok">${letter} ✓ (+${gain}分)</span>`
+        : `<span class="tag-bad">${letter} ✗ (+0分)</span>`;
+    };
+    return `
+      <div class="review-item">
+        <div class="rq">${idx + 1}. [${q.lessonLabel}] ${q.text}</div>
+        <div class="rm">
+          <span><strong>答案：${ansL}. ${q.options[q.answerIdx]}</strong></span>
+          <span>红方：${fmt(item.p1Choice, item.p1Gain)}</span>
+          <span>蓝方：${fmt(item.p2Choice, item.p2Gain)}</span>
+        </div>
+        <div style="color:#5c4f43;margin-top:3px;">解析：${q.explain}</div>
+      </div>
+    `;
+  }).join('');
+
+  state.reviewOpen = true;
+  $('review-list').classList.remove('hidden');
+  $('review-arrow').textContent = '收起 ▲';
+
+  showScreen('result');
+}
+
+// ══════════════════════════════════════════════════
+// 事件绑定
+// ══════════════════════════════════════════════════
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    state.bankMode = tab.dataset.mode;
+    if (state.bankMode === 'all') {
+      state.selectedBankId = 'all';
+      state.selectedBankLabel = '全册综合（第1—20课）';
+    } else if (state.bankMode === 'unit' && !state.selectedBankId.startsWith('u')) {
+      state.selectedBankId = 'u1';
+      state.selectedBankLabel = `${UNITS[0].code} · ${UNITS[0].name}`;
+    } else if (state.bankMode === 'lesson' && !state.selectedBankId.startsWith('l')) {
+      state.selectedBankId = 'l1';
+      state.selectedBankLabel = `${LESSONS.l1.num} · ${LESSONS.l1.title}`;
+    }
+    updateSelectedSummary();
+    renderBankArea();
+  });
+});
+
+$('start-btn').addEventListener('click', startGame);
+$('rematch-btn').addEventListener('click', startGame);
+$('back-lobby-btn').addEventListener('click', () => { clearTimers(); showScreen('lobby'); });
+$('result-lobby-btn').addEventListener('click', () => { clearTimers(); showScreen('lobby'); });
+$('next-btn').addEventListener('click', goNext);
+
+[$('sound-toggle-lobby'), $('sound-toggle-game')].forEach(btn => {
+  btn.addEventListener('click', () => {
+    sfx.enabled = !sfx.enabled;
+    updateSoundButtons();
+  });
+});
+
+document.querySelectorAll('.pad-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sfx.init();
+    submitAnswer(btn.dataset.player, Number(btn.dataset.choice));
+  });
+});
+
+$('review-toggle').addEventListener('click', () => {
+  state.reviewOpen = !state.reviewOpen;
+  $('review-list').classList.toggle('hidden', !state.reviewOpen);
+  $('review-arrow').textContent = state.reviewOpen ? '收起 ▲' : '展开 ▼';
+});
+
+window.addEventListener('keydown', e => {
+  if (state.screen !== 'game') return;
+  const k = e.key.toLowerCase();
+  if (state.phase === 'answering') {
+    if (k === 'a') { e.preventDefault(); submitAnswer('p1', 0); }
+    else if (k === 's') { e.preventDefault(); submitAnswer('p1', 1); }
+    else if (k === 'k' || e.key === 'ArrowLeft') { e.preventDefault(); submitAnswer('p2', 0); }
+    else if (k === 'l' || e.key === 'ArrowRight') { e.preventDefault(); submitAnswer('p2', 1); }
+  } else if (state.phase === 'revealed' && (k === ' ' || k === 'enter')) {
+    e.preventDefault();
+    goNext();
+  }
+});
+
+// 初始化
+renderBankArea();
+updateSelectedSummary();
+updateSoundButtons();
+</script>
+</body>
+</html>
